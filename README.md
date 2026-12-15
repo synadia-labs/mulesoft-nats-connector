@@ -16,11 +16,6 @@ The NATS connector can be used in any MuleSoft project and leverages all the cor
 
 
 
-The **docs/synadia-otel-tracing.docx** document contains details on the architecture and on how to execute the demo. 
-
-![image](docs/OTEL_NATS_1.png)
-
-
 ## Prerequisites
 
 | Tool | Version | Install |
