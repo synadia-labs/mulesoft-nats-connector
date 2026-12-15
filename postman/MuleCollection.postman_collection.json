@@ -1,0 +1,861 @@
+{
+  "info": {
+    "_postman_id": "6a42daa7-3b73-4f6a-adb2-b7ce4bf97a57",
+    "name": "MuleCollection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "6264662",
+    "_collection_link": "https://go.postman.co/collection/6264662-6a42daa7-3b73-4f6a-adb2-b7ce4bf97a57?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "req-reply",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8999/nats/request?subject=req.reply.test",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "request"
+          ],
+          "query": [
+            {
+              "key": "subject",
+              "value": "req.reply.test"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "pub-test",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"Name\": \"Bilbo Baggins\",\n    \"Address\": \"123 Baggot Rd\",\n    \"Town\": \"The Shire\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8999/nats/publish?subject=pub.test",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "publish"
+          ],
+          "query": [
+            {
+              "key": "subject",
+              "value": "pub.test"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "stream-create",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"subjects\":\"orders.>\",\n    \"storage\":\"File\",\n    \"replicas\":1,\n    \"description\":\"some description\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8999/nats/js/create?stream_name=abc_stream",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "js",
+            "create"
+          ],
+          "query": [
+            {
+              "key": "stream_name",
+              "value": "abc_stream"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "stream-publish",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\"ORDERID\": \"1234567\",\n\"USERID\":\"JOHN123\",\n\"STOREID\":\"123abc\",\n\"CITY\":\"Los Angeles\",\n\"STATE\":\"CA\",\n\"ITEMS\": {\n    \"colgate_toothpaste\":7.99,\n    \"seal_floss\": 4.66,\n    \"blue_toothbrush\": 8.79\n    },\n    \"TOTAL\": 21.44\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8999/nats/js/publish?subject=orders.new",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "js",
+            "publish"
+          ],
+          "query": [
+            {
+              "key": "subject",
+              "value": "orders.new"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "stream-list",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8999/nats/js/list-streams",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "js",
+            "list-streams"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "stream-info",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8999/nats/js/stream-info?stream=orders_stream",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "js",
+            "stream-info"
+          ],
+          "query": [
+            {
+              "key": "stream",
+              "value": "orders_stream"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "stream-get-sequence",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8999/nats/js/get-message?stream=orders_stream&seq=2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "js",
+            "get-message"
+          ],
+          "query": [
+            {
+              "key": "stream",
+              "value": "orders_stream"
+            },
+            {
+              "key": "seq",
+              "value": "2"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "stream-get-last-message-by-subject",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8999/nats/js/get-message?stream=orders_stream&lastBySubject=orders.new",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "js",
+            "get-message"
+          ],
+          "query": [
+            {
+              "key": "stream",
+              "value": "orders_stream"
+            },
+            {
+              "key": "lastBySubject",
+              "value": "orders.new"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "stream-get-first-mesage-by-subject",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8999/nats/js/get-message?stream=orders_stream&firstBySubject=orders.new",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "js",
+            "get-message"
+          ],
+          "query": [
+            {
+              "key": "stream",
+              "value": "orders_stream"
+            },
+            {
+              "key": "firstBySubject",
+              "value": "orders.new"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "stream-get-next-message-by-subject",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8999/nats/js/get-message?stream=orders_stream&seq=4&nextBySubject=orders.new",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "js",
+            "get-message"
+          ],
+          "query": [
+            {
+              "key": "stream",
+              "value": "orders_stream"
+            },
+            {
+              "key": "seq",
+              "value": "4"
+            },
+            {
+              "key": "nextBySubject",
+              "value": "orders.new"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "stream-view",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8999/nats/js/view-stream?stream=orders_stream",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "js",
+            "view-stream"
+          ],
+          "query": [
+            {
+              "key": "stream",
+              "value": "orders_stream"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "stream-purge",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8999/nats/js/purge-stream?stream=orders_stream",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "js",
+            "purge-stream"
+          ],
+          "query": [
+            {
+              "key": "stream",
+              "value": "orders_stream"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "stream-delete",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8999/nats/js/delete-stream?stream=orders_stream",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "js",
+            "delete-stream"
+          ],
+          "query": [
+            {
+              "key": "stream",
+              "value": "orders_stream"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "kv-store-create",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8999/nats/kv/create?bucket=orders_bucket",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "kv",
+            "create"
+          ],
+          "query": [
+            {
+              "key": "bucket",
+              "value": "orders_bucket"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "kv-store-get",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8999/nats/kv/get?bucket=orders_bucket&key=123key",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "kv",
+            "get"
+          ],
+          "query": [
+            {
+              "key": "bucket",
+              "value": "orders_bucket"
+            },
+            {
+              "key": "key",
+              "value": "123key"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "kv-store-keys",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8999/nats/kv/keys?bucket=orders_bucket",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "kv",
+            "keys"
+          ],
+          "query": [
+            {
+              "key": "bucket",
+              "value": "orders_bucket"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "kv-store-list-buckets",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8999/nats/kv/list-buckets",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "kv",
+            "list-buckets"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "kv-store-put",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"first_name\":\"bilbo\",\n    \"last_name\":\"baggins\",\n    \"address\": \"123 Baggot lane\",\n    \"town\": \"The Shire\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8999/nats/kv/put?bucket=orders_bucket&key=123key",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "kv",
+            "put"
+          ],
+          "query": [
+            {
+              "key": "bucket",
+              "value": "orders_bucket"
+            },
+            {
+              "key": "key",
+              "value": "123key"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "kv-store-update",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"first_name\":\"bilbo\",\n    \"last_name\":\"baggins\",\n    \"address\": \"123 Gandalf lane\",\n    \"town\": \"The Shire\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8999/nats/kv/update?bucket=orders_bucket&key=123key",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "kv",
+            "update"
+          ],
+          "query": [
+            {
+              "key": "bucket",
+              "value": "orders_bucket"
+            },
+            {
+              "key": "key",
+              "value": "123key"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "kv-store-delete-key",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8999/nats/kv/delete?bucket=orders_bucket&key=123key",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "kv",
+            "delete"
+          ],
+          "query": [
+            {
+              "key": "bucket",
+              "value": "orders_bucket"
+            },
+            {
+              "key": "key",
+              "value": "123key"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "kv-store-delete-bucket",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8999/nats/kv/delete-bucket?bucket=orders_bucket",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "kv",
+            "delete-bucket"
+          ],
+          "query": [
+            {
+              "key": "bucket",
+              "value": "orders_bucket"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "os-create-bucket",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8999/nats/os/create?bucket=image_store",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "os",
+            "create"
+          ],
+          "query": [
+            {
+              "key": "bucket",
+              "value": "image_store"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "os-put",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8999/nats/os/put?bucket=image_store&name=picture1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "os",
+            "put"
+          ],
+          "query": [
+            {
+              "key": "bucket",
+              "value": "image_store"
+            },
+            {
+              "key": "name",
+              "value": "picture1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "os-list-buckets",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8999/nats/os/list-buckets",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "os",
+            "list-buckets"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "os-list",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8999/nats/os/list?bucket=image_store",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "os",
+            "list"
+          ],
+          "query": [
+            {
+              "key": "bucket",
+              "value": "image_store"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "os-get",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8999/nats/os/get?bucket=image_store&name=picture1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "os",
+            "get"
+          ],
+          "query": [
+            {
+              "key": "bucket",
+              "value": "image_store"
+            },
+            {
+              "key": "name",
+              "value": "picture1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "os-delete-item",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8999/nats/os/delete?bucket=image_store&name=picture2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "os",
+            "delete"
+          ],
+          "query": [
+            {
+              "key": "bucket",
+              "value": "image_store"
+            },
+            {
+              "key": "name",
+              "value": "picture2"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
