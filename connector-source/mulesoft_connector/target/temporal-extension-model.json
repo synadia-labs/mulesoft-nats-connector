@@ -1,7 +1,7 @@
 {
   "name": "NATS",
   "description": "",
-  "version": "1.16.0-SNAPSHOT",
+  "version": "1.17.0-SNAPSHOT",
   "vendor": "Mulesoft",
   "supportedJavaVersions": [
     "17",
@@ -12,7 +12,7 @@
     "prefix": "nats",
     "namespace": "http://www.mulesoft.org/schema/mule/nats",
     "schemaLocation": "http://www.mulesoft.org/schema/mule/nats/current/mule-nats.xsd",
-    "schemaVersion": "1.16.0-SNAPSHOT",
+    "schemaVersion": "1.17.0-SNAPSHOT",
     "xsdFileName": "mule-nats.xsd"
   },
   "resources": [],
@@ -20767,6 +20767,149 @@
                   },
                   "description": "",
                   "modelProperties": {}
+                },
+                {
+                  "type": {
+                    "format": "java",
+                    "type": "Boolean",
+                    "annotations": {
+                      "typeId": "boolean"
+                    }
+                  },
+                  "hasDynamicType": false,
+                  "required": false,
+                  "isConfigOverride": false,
+                  "isComponentId": false,
+                  "fieldValueProviderModels": [],
+                  "expressionSupport": "SUPPORTED",
+                  "defaultValue": "true",
+                  "role": "BEHAVIOUR",
+                  "dslConfiguration": {
+                    "allowsInlineDefinition": false,
+                    "allowsReferences": false,
+                    "allowTopLevelDefinition": false
+                  },
+                  "layoutModel": {
+                    "password": false,
+                    "text": false,
+                    "query": false,
+                    "order": 1,
+                    "tabName": "Micro Service"
+                  },
+                  "allowedStereotypeModels": [],
+                  "semanticTerms": [],
+                  "name": "microServiceEnabled",
+                  "displayModel": {
+                    "displayName": "Enable Micro Service",
+                    "summary": "Register as a NATS Micro service for discoverability via \u0027nats micro list\u0027"
+                  },
+                  "description": "",
+                  "modelProperties": {}
+                },
+                {
+                  "type": {
+                    "format": "java",
+                    "type": "String"
+                  },
+                  "hasDynamicType": false,
+                  "required": false,
+                  "isConfigOverride": false,
+                  "isComponentId": false,
+                  "fieldValueProviderModels": [],
+                  "expressionSupport": "SUPPORTED",
+                  "defaultValue": "nats-mule-connector",
+                  "role": "BEHAVIOUR",
+                  "dslConfiguration": {
+                    "allowsInlineDefinition": false,
+                    "allowsReferences": false,
+                    "allowTopLevelDefinition": false
+                  },
+                  "layoutModel": {
+                    "password": false,
+                    "text": false,
+                    "query": false,
+                    "order": 2,
+                    "tabName": "Micro Service"
+                  },
+                  "allowedStereotypeModels": [],
+                  "semanticTerms": [],
+                  "name": "microServiceName",
+                  "displayModel": {
+                    "displayName": "Service Name",
+                    "summary": "Name of the NATS Micro service (visible in \u0027nats micro list\u0027)"
+                  },
+                  "description": "",
+                  "modelProperties": {}
+                },
+                {
+                  "type": {
+                    "format": "java",
+                    "type": "String"
+                  },
+                  "hasDynamicType": false,
+                  "required": false,
+                  "isConfigOverride": false,
+                  "isComponentId": false,
+                  "fieldValueProviderModels": [],
+                  "expressionSupport": "SUPPORTED",
+                  "defaultValue": "1.0.0",
+                  "role": "BEHAVIOUR",
+                  "dslConfiguration": {
+                    "allowsInlineDefinition": false,
+                    "allowsReferences": false,
+                    "allowTopLevelDefinition": false
+                  },
+                  "layoutModel": {
+                    "password": false,
+                    "text": false,
+                    "query": false,
+                    "order": 3,
+                    "tabName": "Micro Service"
+                  },
+                  "allowedStereotypeModels": [],
+                  "semanticTerms": [],
+                  "name": "microServiceVersion",
+                  "displayModel": {
+                    "displayName": "Service Version",
+                    "summary": "Version of the NATS Micro service (must be valid semver)"
+                  },
+                  "description": "",
+                  "modelProperties": {}
+                },
+                {
+                  "type": {
+                    "format": "java",
+                    "type": "String"
+                  },
+                  "hasDynamicType": false,
+                  "required": false,
+                  "isConfigOverride": false,
+                  "isComponentId": false,
+                  "fieldValueProviderModels": [],
+                  "expressionSupport": "SUPPORTED",
+                  "defaultValue": "MuleSoft Mule 4 NATS Connector â Core NATS, JetStream, KV Store, Object Store",
+                  "role": "BEHAVIOUR",
+                  "dslConfiguration": {
+                    "allowsInlineDefinition": false,
+                    "allowsReferences": false,
+                    "allowTopLevelDefinition": false
+                  },
+                  "layoutModel": {
+                    "password": false,
+                    "text": false,
+                    "query": false,
+                    "order": 4,
+                    "tabName": "Micro Service"
+                  },
+                  "allowedStereotypeModels": [],
+                  "semanticTerms": [],
+                  "name": "microServiceDescription",
+                  "displayModel": {
+                    "displayName": "Service Description",
+                    "summary": "Description of the NATS Micro service"
+                  },
+                  "description": "",
+                  "modelProperties": {}
                 }
               ],
               "exclusiveParametersModels": [],
@@ -21024,7 +21167,11 @@
                 "truststorePath",
                 "truststorePassword",
                 "keystorePath",
-                "keystorePassword"
+                "keystorePassword",
+                "microServiceEnabled",
+                "microServiceName",
+                "microServiceVersion",
+                "microServiceDescription"
               ]
             }
           }
@@ -24448,7 +24595,7 @@
   "artifactCoordinates": {
     "artifact id": "nats-connector",
     "group id": "io.synadia",
-    "version": "1.16.0-SNAPSHOT"
+    "version": "1.17.0-SNAPSHOT"
   },
   "notifications": [],
   "errors": [

@@ -3,6 +3,10 @@ package io.synadia.nats.connector.connection;
 import io.nats.client.AuthHandler;
 import io.nats.client.Nats;
 import io.nats.client.Options;
+import io.nats.service.Endpoint;
+import io.nats.service.Group;
+import io.nats.service.Service;
+import io.nats.service.ServiceEndpoint;
 import org.mule.runtime.api.connection.CachedConnectionProvider;
 import org.mule.runtime.api.connection.ConnectionException;
 import org.mule.runtime.api.connection.ConnectionValidationResult;
@@ -23,6 +27,7 @@ import javax.net.ssl.TrustManagerFactory;
 import java.io.FileInputStream;
 import java.security.KeyStore;
 import java.time.Duration;
+import java.util.Map;
 
 /**
  * Connection provider for NATS.
@@ -133,6 +138,36 @@ public class NatsConnectionProvider implements CachedConnectionProvider<NatsConn
     @Placement(order = 4, tab = "TLS")
     private String keystorePassword;
 
+    // ── Micro Service (Discovery) ───────────────────────────────────────────
+
+    @Parameter
+    @Optional(defaultValue = "true")
+    @DisplayName("Enable Micro Service")
+    @Summary("Register as a NATS Micro service for discoverability via 'nats micro list'")
+    @Placement(order = 1, tab = "Micro Service")
+    private boolean microServiceEnabled;
+
+    @Parameter
+    @Optional(defaultValue = "nats-mule-connector")
+    @DisplayName("Service Name")
+    @Summary("Name of the NATS Micro service (visible in 'nats micro list')")
+    @Placement(order = 2, tab = "Micro Service")
+    private String microServiceName;
+
+    @Parameter
+    @Optional(defaultValue = "1.0.0")
+    @DisplayName("Service Version")
+    @Summary("Version of the NATS Micro service (must be valid semver)")
+    @Placement(order = 3, tab = "Micro Service")
+    private String microServiceVersion;
+
+    @Parameter
+    @Optional(defaultValue = "MuleSoft Mule 4 NATS Connector — Core NATS, JetStream, KV Store, Object Store")
+    @DisplayName("Service Description")
+    @Summary("Description of the NATS Micro service")
+    @Placement(order = 4, tab = "Micro Service")
+    private String microServiceDescription;
+
     // ── CachedConnectionProvider ─────────────────────────────────────────────
 
     @Override
@@ -170,7 +205,22 @@ public class NatsConnectionProvider implements CachedConnectionProvider<NatsConn
 
             io.nats.client.Connection nc = Nats.connect(builder.build());
             log.info("Connected to NATS server: {} (status: {})", url, nc.getStatus());
-            return new NatsConnection(nc);
+
+            NatsConnection natsConnection = new NatsConnection(nc);
+
+            // Register NATS Micro service for discoverability
+            if (microServiceEnabled) {
+                try {
+                    Service microService = buildMicroService(nc);
+                    microService.startService();
+                    natsConnection.setMicroService(microService);
+                    log.info("NATS Micro service registered: {} v{}", microServiceName, microServiceVersion);
+                } catch (Exception e) {
+                    log.warn("Failed to register NATS Micro service (connector will still work): {}", e.getMessage());
+                }
+            }
+
+            return natsConnection;
 
         } catch (Exception e) {
             throw new ConnectionException("Failed to connect to NATS server: " + url, e);
@@ -196,6 +246,120 @@ public class NatsConnectionProvider implements CachedConnectionProvider<NatsConn
         return ConnectionValidationResult.failure("NATS connection is not active",
                 new ConnectionException("Connection status: " +
                         connection.getConnection().getStatus()));
+    }
+
+    // ── Micro Service helper ────────────────────────────────────────────────
+
+    private Service buildMicroService(io.nats.client.Connection nc) {
+        // Define endpoint groups for each subsystem
+        Group coreGroup = new Group("core");
+        Group jetStreamGroup = new Group("jetstream");
+        Group kvGroup = new Group("kv");
+        Group osGroup = new Group("os");
+
+        // A simple handler that returns service status as JSON
+        io.nats.service.ServiceMessageHandler statusHandler = msg ->
+                msg.respond(nc, ("{\"status\":\"running\",\"service\":\"" + microServiceName + "\"}").getBytes());
+
+        return Service.builder()
+                .connection(nc)
+                .name(microServiceName)
+                .version(microServiceVersion)
+                .description(microServiceDescription)
+                .metadata(Map.of(
+                        "runtime", "MuleSoft Mule 4",
+                        "connector", "nats-connector",
+                        "java.version", System.getProperty("java.version", "unknown")
+                ))
+                // Core NATS endpoints
+                .addServiceEndpoint(ServiceEndpoint.builder()
+                        .group(coreGroup)
+                        .endpointName("publish")
+                        .endpointSubject("publish")
+                        .endpointMetadata(Map.of("description", "Publish messages to NATS subjects"))
+                        .handler(statusHandler)
+                        .build())
+                .addServiceEndpoint(ServiceEndpoint.builder()
+                        .group(coreGroup)
+                        .endpointName("request-reply")
+                        .endpointSubject("request-reply")
+                        .endpointMetadata(Map.of("description", "Request-reply messaging"))
+                        .handler(statusHandler)
+                        .build())
+                .addServiceEndpoint(ServiceEndpoint.builder()
+                        .group(coreGroup)
+                        .endpointName("subscribe")
+                        .endpointSubject("subscribe")
+                        .endpointMetadata(Map.of("description", "Subscribe to NATS subjects"))
+                        .handler(statusHandler)
+                        .build())
+                // JetStream endpoints
+                .addServiceEndpoint(ServiceEndpoint.builder()
+                        .group(jetStreamGroup)
+                        .endpointName("publish")
+                        .endpointSubject("publish")
+                        .endpointMetadata(Map.of("description", "Publish to JetStream streams"))
+                        .handler(statusHandler)
+                        .build())
+                .addServiceEndpoint(ServiceEndpoint.builder()
+                        .group(jetStreamGroup)
+                        .endpointName("subscribe")
+                        .endpointSubject("subscribe")
+                        .endpointMetadata(Map.of("description", "Subscribe to JetStream consumers"))
+                        .handler(statusHandler)
+                        .build())
+                .addServiceEndpoint(ServiceEndpoint.builder()
+                        .group(jetStreamGroup)
+                        .endpointName("management")
+                        .endpointSubject("management")
+                        .endpointMetadata(Map.of("description", "Stream CRUD, purge, view, get-message"))
+                        .handler(statusHandler)
+                        .build())
+                // Key-Value Store endpoints
+                .addServiceEndpoint(ServiceEndpoint.builder()
+                        .group(kvGroup)
+                        .endpointName("operations")
+                        .endpointSubject("operations")
+                        .endpointMetadata(Map.of("description", "KV get, put, update, delete, keys"))
+                        .handler(statusHandler)
+                        .build())
+                .addServiceEndpoint(ServiceEndpoint.builder()
+                        .group(kvGroup)
+                        .endpointName("management")
+                        .endpointSubject("management")
+                        .endpointMetadata(Map.of("description", "KV bucket create, delete, list"))
+                        .handler(statusHandler)
+                        .build())
+                .addServiceEndpoint(ServiceEndpoint.builder()
+                        .group(kvGroup)
+                        .endpointName("watch")
+                        .endpointSubject("watch")
+                        .endpointMetadata(Map.of("description", "Watch KV bucket for changes"))
+                        .handler(statusHandler)
+                        .build())
+                // Object Store endpoints
+                .addServiceEndpoint(ServiceEndpoint.builder()
+                        .group(osGroup)
+                        .endpointName("operations")
+                        .endpointSubject("operations")
+                        .endpointMetadata(Map.of("description", "OS get, put, delete, list, update-meta"))
+                        .handler(statusHandler)
+                        .build())
+                .addServiceEndpoint(ServiceEndpoint.builder()
+                        .group(osGroup)
+                        .endpointName("management")
+                        .endpointSubject("management")
+                        .endpointMetadata(Map.of("description", "OS bucket create, delete, list"))
+                        .handler(statusHandler)
+                        .build())
+                .addServiceEndpoint(ServiceEndpoint.builder()
+                        .group(osGroup)
+                        .endpointName("watch")
+                        .endpointSubject("watch")
+                        .endpointMetadata(Map.of("description", "Watch OS bucket for changes"))
+                        .handler(statusHandler)
+                        .build())
+                .build();
     }
 
     // ── TLS helper ───────────────────────────────────────────────────────────

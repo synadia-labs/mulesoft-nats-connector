@@ -2,11 +2,11 @@ Manifest-Version: 1.0
 Created-By: Maven JAR Plugin 3.4.1
 Build-Jdk-Spec: 23
 Specification-Title: NATS Connector
-Specification-Version: 1.16
+Specification-Version: 1.17
 Specification-Vendor: MuleSoft, Inc.
 Implementation-Title: NATS Connector
-Implementation-Version: 1.16.0-SNAPSHOT
+Implementation-Version: 1.17.0-SNAPSHOT
 Implementation-Vendor: MuleSoft, Inc.
-Build-Date: 2026-12-15-01:45:19
+Build-Date: 2026-12-15-18:45:29
 Target-Java-Release-Version: 17
 

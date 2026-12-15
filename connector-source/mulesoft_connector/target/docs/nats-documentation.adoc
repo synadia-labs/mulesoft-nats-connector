@@ -49,6 +49,10 @@ Default configuration
 | TLS Truststore Password a| String |  |  | {nbsp}
 | TLS Keystore Path a| String |  Path to the JKS keystore file for mutual TLS |  | {nbsp}
 | TLS Keystore Password a| String |  |  | {nbsp}
+| Enable Micro Service a| Boolean |  Register as a NATS Micro service for discoverability via 'nats micro list' |  true | {nbsp}
+| Service Name a| String |  Name of the NATS Micro service (visible in 'nats micro list') |  nats-mule-connector | {nbsp}
+| Service Version a| String |  Version of the NATS Micro service (must be valid semver) |  1.0.0 | {nbsp}
+| Service Description a| String |  Description of the NATS Micro service |  MuleSoft Mule 4 NATS Connector â Core NATS, JetStream, KV Store, Object Store | {nbsp}
 | Reconnection a| <<Reconnection>> |  When the application is deployed, a connectivity test is performed on all connectors. If set to true, deployment will fail if the test doesn't pass after exhausting the associated reconnection strategy |  | {nbsp}
 |===
 
