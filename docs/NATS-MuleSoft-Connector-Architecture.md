@@ -37,6 +37,7 @@ This document describes the connector's internal architecture, how it maps to th
 │  │  │  - Server URL(s), reconnect settings                    │   │  │
 │  │  │  - Auth: user/pass, token, NKey, .creds, none           │   │  │
 │  │  │  - TLS: truststore, keystore (JKS)                      │   │  │
+│  │  │  - Micro Service: name, version, description            │   │  │
 │  │  │  - Implements CachedConnectionProvider                   │   │  │
 │  │  └────────────────────────┬────────────────────────────────┘   │  │
 │  │                           │                                    │  │
@@ -46,6 +47,7 @@ This document describes the connector's internal architecture, how it maps to th
 │  │  │  - jetStream() → JetStream                              │   │  │
 │  │  │  - jetStreamManagement() → JetStreamManagement          │   │  │
 │  │  │  - keyValueManagement() → KeyValueManagement            │   │  │
+│  │  │  - getMicroService() → io.nats.service.Service          │   │  │
 │  │  └────────────────────────┬────────────────────────────────┘   │  │
 │  │                           │                                    │  │
 │  │         ┌─────────────────┼─────────────────┐                  │  │
@@ -65,6 +67,7 @@ This document describes the connector's internal architecture, how it maps to th
 │  io.nats.client.JetStream / JetStreamManagement      │
 │  io.nats.client.KeyValue / KeyValueManagement         │
 │  io.nats.client.ObjectStore / ObjectStoreManagement   │
+│  io.nats.service.Service (Micro API)                  │
 └──────────────────────┬───────────────────────────────┘
                        │ TCP / TLS
                        ▼
@@ -157,17 +160,21 @@ The connector acts as a thin adapter layer between the Mule SDK model and the jn
 
 ```
 NatsConnectionProvider.connect()
-    └─→ io.nats.client.Nats.connect(Options)
-            └─→ returns io.nats.client.Connection
+    ├─→ io.nats.client.Nats.connect(Options)
+    │       └─→ returns io.nats.client.Connection
+    └─→ buildMicroService(nc)
+            └─→ io.nats.service.Service.builder()...build()
+                    └─→ service.startService() (async, non-blocking)
 
 NatsConnection (wrapper)
     ├─→ .getConnection()          → io.nats.client.Connection
     ├─→ .jetStream()              → io.nats.client.JetStream
     ├─→ .jetStreamManagement()    → io.nats.client.JetStreamManagement
-    └─→ .keyValueManagement()     → io.nats.client.KeyValueManagement
+    ├─→ .keyValueManagement()     → io.nats.client.KeyValueManagement
+    └─→ .getMicroService()        → io.nats.service.Service
 ```
 
-A single `io.nats.client.Connection` instance supports all NATS protocols simultaneously. The connector obtains the specialized API interfaces (JetStream, KeyValue, ObjectStore) from this connection on demand.
+A single `io.nats.client.Connection` instance supports all NATS protocols simultaneously. The connector obtains the specialized API interfaces (JetStream, KeyValue, ObjectStore) from this connection on demand. The Micro service is also registered on this same connection.
 
 ### 5.2 Core NATS API Mapping
 
@@ -335,6 +342,50 @@ watcher.watch(ObjectInfo) callback:
     → Mule flow starts
 ```
 
+### 5.6 NATS Micro Service API Mapping
+
+The connector registers itself as a NATS Micro service on startup, making the Mule application discoverable via `nats micro list`, `nats micro info`, and `nats micro stats`.
+
+| Connector | jnats Micro API Call |
+|---|---|
+| Service registration | `Service.builder().connection(nc).name(...).version(...).description(...).metadata(...).addServiceEndpoint(...).build()` |
+| Service start | `Service.startService()` → responds to `$SRV.PING`, `$SRV.INFO`, `$SRV.STATS` |
+| Service stop | `Service.stop()` (called on disconnect) |
+
+**Service endpoint groups (12 total):**
+
+| Group | Endpoints | Description |
+|---|---|---|
+| `core` | publish, request-reply, subscribe | Core NATS messaging |
+| `jetstream` | publish, subscribe, management | JetStream streaming |
+| `kv` | operations, management, watch | Key-Value Store |
+| `os` | operations, management, watch | Object Store |
+
+**Service metadata:**
+```
+{
+  "runtime": "MuleSoft Mule 4",
+  "connector": "nats-connector",
+  "java.version": "<runtime JDK version>"
+}
+```
+
+**Discovery flow:**
+```
+nats micro list
+  → $SRV.PING broadcast
+    → Service responds with PingResponse { name, version, id }
+      → CLI displays: nats-mule-connector v1.0.0 <instance-id>
+
+nats micro info nats-mule-connector
+  → $SRV.INFO.nats-mule-connector
+    → Service responds with InfoResponse { name, version, description, metadata, endpoints[] }
+
+nats micro stats nats-mule-connector
+  → $SRV.STATS.nats-mule-connector
+    → Service responds with StatsResponse { name, version, endpoints[].stats }
+```
+
 ## 6. Data Flow Patterns
 
 ### 6.1 Outbound (Operation)
@@ -416,26 +467,33 @@ NatsConnectionProvider.buildSslContext()
 ## 8. Connection Lifecycle
 
 ```
-┌─────────────────────────────────────────────────┐
-│          CachedConnectionProvider                │
-│                                                  │
-│  connect()                                       │
-│    │  Nats.connect(options)                      │
-│    └─→ NatsConnection { Connection nc }          │
-│                                                  │
-│  validate()                                      │
-│    │  nc.getStatus() == CONNECTED ?              │
-│    ├─→ yes: ConnectionValidationResult.success() │
-│    └─→ no:  ConnectionValidationResult.failure() │
-│                                                  │
-│  disconnect()                                    │
-│    └─→ nc.close()                                │
-│                                                  │
-│  Reconnection (handled by jnats internally):     │
-│    - maxReconnects (default: 60)                 │
-│    - reconnectWait (default: 2000ms)             │
-│    - jnats auto-reconnects transparently         │
-└─────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────┐
+│          CachedConnectionProvider                     │
+│                                                       │
+│  connect()                                            │
+│    │  Nats.connect(options)                           │
+│    │    └─→ io.nats.client.Connection nc              │
+│    │  if microServiceEnabled:                         │
+│    │    buildMicroService(nc)                          │
+│    │      └─→ Service with 12 endpoints (4 groups)    │
+│    │    service.startService()                         │
+│    │      └─→ responds to PING/INFO/STATS discovery   │
+│    └─→ NatsConnection { nc, microService }            │
+│                                                       │
+│  validate()                                           │
+│    │  nc.getStatus() == CONNECTED ?                   │
+│    ├─→ yes: ConnectionValidationResult.success()      │
+│    └─→ no:  ConnectionValidationResult.failure()      │
+│                                                       │
+│  disconnect()                                         │
+│    │  microService.stop() (if registered)             │
+│    └─→ nc.close()                                     │
+│                                                       │
+│  Reconnection (handled by jnats internally):          │
+│    - maxReconnects (default: 60)                      │
+│    - reconnectWait (default: 2000ms)                  │
+│    - jnats auto-reconnects transparently              │
+└──────────────────────────────────────────────────────┘
 ```
 
 The `CachedConnectionProvider` strategy means Mule creates one connection per configuration and reuses it across all operations and flows that reference that config. This aligns well with NATS, where a single TCP connection can handle all pub/sub, JetStream, KV, and Object Store operations concurrently via protocol multiplexing.
@@ -499,3 +557,6 @@ The `kv-delete` operation defaults to `purge=true` and calls both `purge(key)` a
 
 ### 11.6 Watch listeners as Sources
 KV and Object Store watchers are implemented as Mule Sources (listeners) rather than operations, because they are event-driven — they fire when external changes occur. This integrates naturally with Mule's flow model where a Source triggers the flow.
+
+### 11.7 NATS Micro service registration
+The connector registers a NATS Micro service on every connection, making the Mule application discoverable via `nats micro list`. This is enabled by default but can be disabled via the `microServiceEnabled` parameter. The service uses the same `io.nats.client.Connection` — no additional connections are created. The 12 service endpoints (across 4 groups) describe the connector's capabilities but are not invoked by Mule flows; they exist purely for service discovery and observability. If Micro registration fails (e.g., due to permissions), the connector still functions normally — it logs a warning and continues.

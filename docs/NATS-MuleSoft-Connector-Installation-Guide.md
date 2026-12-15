@@ -55,7 +55,7 @@ Check the version in the connector's `pom.xml`:
 ```xml
 <groupId>io.synadia</groupId>
 <artifactId>nats-connector</artifactId>
-<version>1.16.0-SNAPSHOT</version>
+<version>1.17.0-SNAPSHOT</version>
 <packaging>mule-extension</packaging>
 ```
 
@@ -69,7 +69,7 @@ In your Mule application's `pom.xml`, add the NATS connector as a dependency wit
 <dependency>
     <groupId>io.synadia</groupId>
     <artifactId>nats-connector</artifactId>
-    <version>1.16.0-SNAPSHOT</version>
+    <version>1.17.0-SNAPSHOT</version>
     <classifier>mule-plugin</classifier>
 </dependency>
 ```
@@ -178,7 +178,33 @@ For TLS-secured connections, configure the truststore (and optionally keystore f
     keystorePassword="changeit"/>
 ```
 
-### 4.5 Reconnection settings
+### 4.5 NATS Micro Service (Discovery)
+
+The connector automatically registers as a NATS Micro service, making your Mule application discoverable via `nats micro list`. This is enabled by default.
+
+```xml
+<nats:connection url="nats://localhost:4222"
+    microServiceEnabled="true"
+    microServiceName="my-mule-app"
+    microServiceVersion="1.0.0"
+    microServiceDescription="My MuleSoft integration application"/>
+```
+
+| Parameter | Default | Description |
+|---|---|---|
+| `microServiceEnabled` | true | Enable/disable Micro service registration |
+| `microServiceName` | nats-mule-connector | Service name (visible in `nats micro list`) |
+| `microServiceVersion` | 1.0.0 | Service version (must be valid semver) |
+| `microServiceDescription` | MuleSoft Mule 4 NATS Connector... | Service description |
+
+**Verify with the NATS CLI:**
+```bash
+nats micro list
+nats micro info nats-mule-connector
+nats micro stats nats-mule-connector
+```
+
+### 4.6 Reconnection settings
 
 The connector automatically handles reconnection:
 

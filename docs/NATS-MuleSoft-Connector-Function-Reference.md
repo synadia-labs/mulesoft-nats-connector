@@ -664,6 +664,45 @@ nats object watch file-store
 
 ---
 
+---
+
+## 5. NATS Micro Service (Discovery)
+
+The connector automatically registers as a NATS Micro service when connecting. This is not an operation or listener — it runs transparently in the background and makes the Mule application discoverable on the NATS network.
+
+**Configuration** (on the `<nats:connection>` element):
+
+| Parameter | Default | Description |
+|---|---|---|
+| `microServiceEnabled` | true | Enable/disable Micro service registration |
+| `microServiceName` | nats-mule-connector | Service name |
+| `microServiceVersion` | 1.0.0 | Service version (semver) |
+| `microServiceDescription` | MuleSoft Mule 4 NATS Connector... | Service description |
+
+**NATS CLI commands for discovery:**
+
+```bash
+# List all running micro services
+nats micro list
+
+# Get detailed info (endpoints, metadata)
+nats micro info nats-mule-connector
+
+# View endpoint statistics
+nats micro stats nats-mule-connector
+```
+
+**Registered endpoint groups:**
+
+| Group | Endpoints |
+|---|---|
+| `core` | publish, request-reply, subscribe |
+| `jetstream` | publish, subscribe, management |
+| `kv` | operations, management, watch |
+| `os` | operations, management, watch |
+
+---
+
 ## Summary: Operation Count
 
 | Category | Operations | Listeners | Total |
@@ -710,3 +749,6 @@ nats object watch file-store
 | `nats object add` | `nats:os-create-bucket` |
 | `nats object del <bucket>` | `nats:os-delete-bucket` |
 | `nats object watch` | `nats:os-watch-listener` |
+| `nats micro list` | Automatic — connector registers on connect |
+| `nats micro info` | Automatic — returns service info + endpoints |
+| `nats micro stats` | Automatic — returns endpoint statistics |
