@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xmlns:nats="http://www.mulesoft.org/schema/mule/nats"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xsi:schemaLocation="
+        http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/nats http://www.mulesoft.org/schema/mule/nats/current/mule-nats.xsd
+        http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         NATS Connection Configuration
+         ══════════════════════════════════════════════════════════════════════ -->
+
+    <nats:config name="NATS_Config">
+        <nats:connection
+            url="nats://localhost:4222"
+            connectionName="mule-demo-app"
+            maxReconnects="60"
+            reconnectWaitMs="2000"/>
+    </nats:config>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         HTTP Listener (triggers flows via REST for demo/testing)
+         ══════════════════════════════════════════════════════════════════════ -->
+
+    <http:listener-config name="HTTP_Listener_Config">
+        <http:listener-connection host="0.0.0.0" port="8081"/>
+    </http:listener-config>
+
+</mule>

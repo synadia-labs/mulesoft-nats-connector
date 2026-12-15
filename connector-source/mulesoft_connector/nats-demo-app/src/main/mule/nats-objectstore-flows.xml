@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xmlns:nats="http://www.mulesoft.org/schema/mule/nats"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xsi:schemaLocation="
+        http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/nats http://www.mulesoft.org/schema/mule/nats/current/mule-nats.xsd
+        http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         12. OBJECT STORE — Create Bucket
+         POST http://localhost:8081/nats/os/create?bucket=file-store
+         ══════════════════════════════════════════════════════════════════════ -->
+
+    <flow name="os-create-bucket-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/os/create"/>
+        <nats:os-create-bucket config-ref="NATS_Config"
+            bucket="#[attributes.queryParams.bucket default 'file-store']"/>
+        <logger level="INFO"
+            message="#['[OS CREATE] Bucket created: ' ++ payload]"/>
+    </flow>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         13. OBJECT STORE — Put Object
+         PUT http://localhost:8081/nats/os/put?bucket=file-store&name=readme.txt
+         Body = object data
+         ══════════════════════════════════════════════════════════════════════ -->
+
+    <flow name="os-put-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/os/put" allowedMethods="PUT,POST"/>
+        <nats:os-put config-ref="NATS_Config"
+            bucket="#[attributes.queryParams.bucket default 'file-store']"
+            name="#[attributes.queryParams.name default 'unnamed']">
+            <nats:data>#[payload]</nats:data>
+        </nats:os-put>
+        <set-payload value='#["Stored object: " ++ payload]'/>
+    </flow>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         14. OBJECT STORE — Get Object
+         GET http://localhost:8081/nats/os/get?bucket=file-store&name=readme.txt
+         ══════════════════════════════════════════════════════════════════════ -->
+
+    <flow name="os-get-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/os/get" allowedMethods="GET"/>
+        <nats:os-get config-ref="NATS_Config"
+            bucket="#[attributes.queryParams.bucket default 'file-store']"
+            name="#[attributes.queryParams.name default 'unnamed']"/>
+        <logger level="INFO"
+            message="#['[OS GET] Object: ' ++ payload]"/>
+    </flow>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         15. OBJECT STORE — List Objects
+         GET http://localhost:8081/nats/os/list?bucket=file-store
+         ══════════════════════════════════════════════════════════════════════ -->
+
+    <flow name="os-list-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/os/list" allowedMethods="GET"/>
+        <nats:os-list config-ref="NATS_Config"
+            bucket="#[attributes.queryParams.bucket default 'file-store']"/>
+        <set-payload value="#[payload joinBy ', ']"/>
+        <logger level="INFO"
+            message="#['[OS LIST] Objects: ' ++ payload]"/>
+    </flow>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         16. OBJECT STORE — Delete Object
+         DELETE http://localhost:8081/nats/os/delete?bucket=file-store&name=readme.txt
+         ══════════════════════════════════════════════════════════════════════ -->
+
+    <flow name="os-delete-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/os/delete" allowedMethods="DELETE,POST"/>
+        <nats:os-delete config-ref="NATS_Config"
+            bucket="#[attributes.queryParams.bucket default 'file-store']"
+            name="#[attributes.queryParams.name default 'unnamed']"/>
+        <set-payload value='{"status": "deleted"}'/>
+    </flow>
+
+</mule>

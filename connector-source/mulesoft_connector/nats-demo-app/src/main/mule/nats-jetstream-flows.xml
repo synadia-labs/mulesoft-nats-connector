@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xmlns:nats="http://www.mulesoft.org/schema/mule/nats"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xsi:schemaLocation="
+        http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/nats http://www.mulesoft.org/schema/mule/nats/current/mule-nats.xsd
+        http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         5. JETSTREAM — Publish to stream
+         POST http://localhost:8081/nats/js/publish?subject=orders.new
+         Body = order payload
+         ══════════════════════════════════════════════════════════════════════ -->
+
+    <flow name="jetstream-publish-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/js/publish"/>
+        <nats:js-publish config-ref="NATS_Config"
+            subject="#[attributes.queryParams.subject default 'orders.new']">
+            <nats:payload>#[payload]</nats:payload>
+        </nats:js-publish>
+        <logger level="INFO"
+            message="#['[JS PUB] Ack: ' ++ payload]"/>
+    </flow>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         6. JETSTREAM — Consumer (message source / listener)
+         Pull-based consumer on the ORDERS stream, subject "orders.>".
+         Processes each message and auto-acknowledges.
+         ══════════════════════════════════════════════════════════════════════ -->
+
+    <flow name="jetstream-consumer-flow">
+        <nats:jetstream-listener config-ref="NATS_Config"
+            stream="ORDERS"
+            subject="orders.>"
+            durableName="mule-order-processor"
+            batchSize="10"
+            pollIntervalMs="3000"
+            autoAck="true"/>
+        <logger level="INFO"
+            message="#['[JS CONSUMER] Stream: ' ++ (attributes.stream default '?') ++ ' | Seq: ' ++ (attributes.streamSequence default 0) ++ ' | Subject: ' ++ attributes.subject ++ ' | Payload: ' ++ payload]"/>
+    </flow>
+
+</mule>

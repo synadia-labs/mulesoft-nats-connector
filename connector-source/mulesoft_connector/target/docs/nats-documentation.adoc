@@ -1,0 +1,1548 @@
+
+
+= NATS Module Connector Reference
+
+
+
+== Configurations
+---
+[[Config]]
+=== Config
+
+
+Default configuration
+
+
+==== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+|Name | String | The name for this configuration. Connectors reference the configuration with this name. | | *x*{nbsp}
+| Connection a| <<Config_Connection, NATS Connection>>
+ | The connection types that can be provided to this configuration. | | *x*{nbsp}
+| Default Timeout (ms) a| Number |  Default timeout in milliseconds for request/reply and JetStream operations |  30000 | {nbsp}
+| Name a| String |  The identifier of this element used to reference it in other components |  | *x*{nbsp}
+| Expiration Policy a| <<ExpirationPolicy>> |  Configures the minimum amount of time that a dynamic configuration instance can remain idle before the runtime considers it eligible for expiration. This does not mean that the platform will expire the instance at the exact moment that it becomes eligible. The runtime will actually purge the instances when it sees it fit. |  | {nbsp}
+|===
+
+==== Connection Types
+[[Config_Connection]]
+===== NATS Connection
+
+
+====== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Server URL a| String |  NATS server URL(s), comma-separated (e.g. nats://localhost:4222) |  | *x*{nbsp}
+| Connection Name a| String |  Optional name for this connection (visible in NATS server monitoring) |  | {nbsp}
+| Max Reconnects a| Number |  Maximum number of reconnection attempts (-1 for unlimited) |  60 | {nbsp}
+| Reconnect Wait (ms) a| Number |  Time in milliseconds to wait between reconnection attempts |  2000 | {nbsp}
+| Username a| String |  Username for user/password authentication |  | {nbsp}
+| Password a| String |  Password for user/password authentication |  | {nbsp}
+| Token a| String |  Authentication token |  | {nbsp}
+| NKey Seed a| String |  NKey seed (starts with 'S') for NKey authentication |  | {nbsp}
+| Credentials File a| String |  Path to a .creds file for JWT/NKey authentication |  | {nbsp}
+| TLS Truststore Path a| String |  Path to the JKS truststore file for TLS connections |  | {nbsp}
+| TLS Truststore Password a| String |  |  | {nbsp}
+| TLS Keystore Path a| String |  Path to the JKS keystore file for mutual TLS |  | {nbsp}
+| TLS Keystore Password a| String |  |  | {nbsp}
+| Reconnection a| <<Reconnection>> |  When the application is deployed, a connectivity test is performed on all connectors. If set to true, deployment will fail if the test doesn't pass after exhausting the associated reconnection strategy |  | {nbsp}
+|===
+
+==== Associated Operations
+* <<JsCreateStream>> {nbsp}
+* <<JsDeleteStream>> {nbsp}
+* <<JsGetMessage>> {nbsp}
+* <<JsListStreams>> {nbsp}
+* <<JsPublish>> {nbsp}
+* <<JsPurgeStream>> {nbsp}
+* <<JsStreamInfo>> {nbsp}
+* <<JsUpdateStream>> {nbsp}
+* <<JsViewStream>> {nbsp}
+* <<KvCreateBucket>> {nbsp}
+* <<KvDelete>> {nbsp}
+* <<KvDeleteBucket>> {nbsp}
+* <<KvGet>> {nbsp}
+* <<KvKeys>> {nbsp}
+* <<KvListBuckets>> {nbsp}
+* <<KvPut>> {nbsp}
+* <<KvUpdate>> {nbsp}
+* <<OsCreateBucket>> {nbsp}
+* <<OsDelete>> {nbsp}
+* <<OsDeleteBucket>> {nbsp}
+* <<OsGet>> {nbsp}
+* <<OsList>> {nbsp}
+* <<OsListBuckets>> {nbsp}
+* <<OsPut>> {nbsp}
+* <<OsUpdateMeta>> {nbsp}
+* <<Publish>> {nbsp}
+* <<Request>> {nbsp}
+* <<SendReply>> {nbsp}
+
+==== Associated Sources
+* <<JetstreamListener>> {nbsp}
+* <<KvWatchListener>> {nbsp}
+* <<OsWatchListener>> {nbsp}
+* <<SubscribeListener>> {nbsp}
+
+
+== Operations
+
+[[JsCreateStream]]
+== JetStream Create Stream
+`<nats:js-create-stream>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Stream Name a| String |  |  | *x*{nbsp}
+| Subjects a| String |  Comma-separated list of subjects (e.g. orders.>) |  | *x*{nbsp}
+| Description a| String |  Optional stream description |  | {nbsp}
+| Storage Type a| Enumeration, one of:
+
+** File
+** Memory |  Storage type: File or Memory |  File | {nbsp}
+| Retention Policy a| Enumeration, one of:
+
+** Limits
+** Interest
+** WorkQueue |  Retention policy: Limits, Interest, or WorkQueue |  Limits | {nbsp}
+| Discard Policy a| Enumeration, one of:
+
+** Old
+** New |  Discard policy when stream is full: Old or New |  Old | {nbsp}
+| Compression a| Enumeration, one of:
+
+** None
+** S2 |  Compression option: None or S2 |  None | {nbsp}
+| Replicas a| Enumeration, one of:
+
+** ONE
+** THREE
+** FIVE |  Number of replicas |  ONE | {nbsp}
+| Max Messages a| Number |  Maximum number of messages (-1 for unlimited) |  -1 | {nbsp}
+| Max Messages Per Subject a| Number |  Maximum messages per subject (-1 for unlimited) |  -1 | {nbsp}
+| Max Bytes a| Number |  Maximum total size in bytes (-1 for unlimited) |  -1 | {nbsp}
+| Max Message Size a| Number |  Maximum individual message size in bytes (-1 for unlimited) |  -1 | {nbsp}
+| Max Age (seconds) a| Number |  Maximum message age in seconds (-1 for unlimited) |  -1 | {nbsp}
+| Max Consumers a| Number |  Maximum number of consumers (-1 for unlimited) |  -1 | {nbsp}
+| Duplicate Window (seconds) a| Number |  Deduplication window in seconds (0 for server default) |  0 | {nbsp}
+| First Sequence a| Number |  Initial sequence number (0 for server default) |  0 | {nbsp}
+| No Ack a| Boolean |  Disable message acknowledgement |  false | {nbsp}
+| Allow Rollup a| Boolean |  Allow stream purge via rollup |  false | {nbsp}
+| Allow Direct a| Boolean |  Allow direct get of messages |  false | {nbsp}
+| Mirror Direct a| Boolean |  Allow direct get from mirrors |  false | {nbsp}
+| Deny Delete a| Boolean |  Deny message deletion |  false | {nbsp}
+| Deny Purge a| Boolean |  Deny stream purge |  false | {nbsp}
+| Discard New Per Subject a| Boolean |  Apply discard-new policy per subject |  false | {nbsp}
+| Allow Message TTL a| Boolean |  Allow per-message TTL |  false | {nbsp}
+| Metadata a| Object |  Optional key-value metadata for the stream |  | {nbsp}
+| Mirror a| <<NatsStreamSource>> |  Mirror configuration â this stream will be a read-only mirror of the specified stream |  | {nbsp}
+| Sources a| Array of <<NatsStreamSource>> |  List of source streams to aggregate into this stream |  | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| String
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[JsDeleteStream]]
+== JetStream Delete Stream
+`<nats:js-delete-stream>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Stream Name a| String |  |  | *x*{nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| String
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[JsGetMessage]]
+== JetStream Get Message
+`<nats:js-get-message>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Stream Name a| String |  |  | *x*{nbsp}
+| Sequence a| Number |  Get message by sequence number |  | {nbsp}
+| Last By Subject a| String |  Get the last message for a given subject |  | {nbsp}
+| First By Subject a| String |  Get the first message for a given subject |  | {nbsp}
+| Next By Subject a| String |  Get the next message for a subject after a given sequence (requires Sequence) |  | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| String
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[JsListStreams]]
+== JetStream List Streams
+`<nats:js-list-streams>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Output Mime Type a| String |  The mime type of the payload that this operation outputs. |  | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| Array of String
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[JsPublish]]
+== JetStream Publish
+`<nats:js-publish>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Subject a| String |  |  | *x*{nbsp}
+| Payload a| Any |  |  #[payload] | {nbsp}
+| Headers a| Object |  |  | {nbsp}
+| Message ID a| String |  Optional deduplication message ID |  | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| String
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[JsPurgeStream]]
+== JetStream Purge Stream
+`<nats:js-purge-stream>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Stream Name a| String |  |  | *x*{nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| String
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[JsStreamInfo]]
+== JetStream Stream Info
+`<nats:js-stream-info>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Stream Name a| String |  |  | *x*{nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| String
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[JsUpdateStream]]
+== JetStream Update Stream
+`<nats:js-update-stream>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Stream Name a| String |  |  | *x*{nbsp}
+| Subjects a| String |  Comma-separated list of subjects (e.g. orders.>) |  | {nbsp}
+| Description a| String |  Optional stream description |  | {nbsp}
+| Storage Type a| Enumeration, one of:
+
+** File
+** Memory |  Storage type: File or Memory |  | {nbsp}
+| Retention Policy a| Enumeration, one of:
+
+** Limits
+** Interest
+** WorkQueue |  Retention policy: Limits, Interest, or WorkQueue |  | {nbsp}
+| Discard Policy a| Enumeration, one of:
+
+** Old
+** New |  Discard policy when stream is full: Old or New |  | {nbsp}
+| Compression a| Enumeration, one of:
+
+** None
+** S2 |  Compression option: None or S2 |  | {nbsp}
+| Replicas a| Enumeration, one of:
+
+** ONE
+** THREE
+** FIVE |  Number of replicas |  | {nbsp}
+| Max Messages a| Number |  Maximum number of messages (-1 for unlimited) |  | {nbsp}
+| Max Messages Per Subject a| Number |  Maximum messages per subject (-1 for unlimited) |  | {nbsp}
+| Max Bytes a| Number |  Maximum total size in bytes (-1 for unlimited) |  | {nbsp}
+| Max Message Size a| Number |  Maximum individual message size in bytes (-1 for unlimited) |  | {nbsp}
+| Max Age (seconds) a| Number |  Maximum message age in seconds (-1 for unlimited) |  | {nbsp}
+| Max Consumers a| Number |  Maximum number of consumers (-1 for unlimited) |  | {nbsp}
+| Duplicate Window (seconds) a| Number |  Deduplication window in seconds |  | {nbsp}
+| Metadata a| Object |  Optional key-value metadata for the stream |  | {nbsp}
+| Sources a| Array of <<NatsStreamSource>> |  List of source streams to aggregate into this stream |  | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| String
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[JsViewStream]]
+== JetStream View Stream
+`<nats:js-view-stream>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Stream Name a| String |  |  | *x*{nbsp}
+| Max Messages a| Number |  Maximum number of messages to retrieve |  100 | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| String
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[KvCreateBucket]]
+== KV Create Bucket
+`<nats:kv-create-bucket>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Bucket Name a| String |  |  | *x*{nbsp}
+| Max History Per Key a| Number |  Maximum number of history entries per key (-1 for server default) |  -1 | {nbsp}
+| Max Bucket Size (bytes) a| Number |  Maximum total size of the bucket in bytes (-1 for unlimited) |  -1 | {nbsp}
+| TTL (seconds) a| Number |  Time-to-live for entries in seconds (0 for no expiry) |  0 | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| String
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[KvDelete]]
+== KV Delete
+`<nats:kv-delete>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Bucket a| String |  |  | *x*{nbsp}
+| Key a| String |  |  | *x*{nbsp}
+| Purge a| Boolean |  Purge the key completely (true) or soft-delete with a marker (false) |  true | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| String
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[KvDeleteBucket]]
+== KV Delete Bucket
+`<nats:kv-delete-bucket>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Bucket Name a| String |  |  | *x*{nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[KvGet]]
+== KV Get
+`<nats:kv-get>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Bucket a| String |  |  | *x*{nbsp}
+| Key a| String |  |  | *x*{nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Streaming Strategy a| * <<RepeatableInMemoryStream>>
+* <<RepeatableFileStoreStream>>
+* non-repeatable-stream |  Configure if repeatable streams should be used and their behaviour |  | {nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| Any
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[KvKeys]]
+== KV Keys
+`<nats:kv-keys>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Bucket a| String |  |  | *x*{nbsp}
+| Output Mime Type a| String |  The mime type of the payload that this operation outputs. |  | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| Array of String
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[KvListBuckets]]
+== KV List Buckets
+`<nats:kv-list-buckets>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Output Mime Type a| String |  The mime type of the payload that this operation outputs. |  | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| Array of String
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[KvPut]]
+== KV Put
+`<nats:kv-put>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Bucket a| String |  |  | *x*{nbsp}
+| Key a| String |  |  | *x*{nbsp}
+| Value a| Any |  |  #[payload] | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| Number
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[KvUpdate]]
+== KV Update
+`<nats:kv-update>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Bucket a| String |  |  | *x*{nbsp}
+| Key a| String |  |  | *x*{nbsp}
+| Value a| Any |  |  #[payload] | {nbsp}
+| Expected Revision a| Number |  The revision number you expect the key to be at. Update fails if it has changed. |  | *x*{nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| Number
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[OsCreateBucket]]
+== Object Store Create Bucket
+`<nats:os-create-bucket>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Bucket Name a| String |  |  | *x*{nbsp}
+| Max Bucket Size (bytes) a| Number |  Maximum total size of the bucket in bytes (-1 for unlimited) |  -1 | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| String
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[OsDelete]]
+== Object Store Delete
+`<nats:os-delete>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Bucket a| String |  |  | *x*{nbsp}
+| Object Name a| String |  |  | *x*{nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[OsDeleteBucket]]
+== Object Store Delete Bucket
+`<nats:os-delete-bucket>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Bucket Name a| String |  |  | *x*{nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[OsGet]]
+== Object Store Get
+`<nats:os-get>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Bucket a| String |  |  | *x*{nbsp}
+| Object Name a| String |  |  | *x*{nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Streaming Strategy a| * <<RepeatableInMemoryStream>>
+* <<RepeatableFileStoreStream>>
+* non-repeatable-stream |  Configure if repeatable streams should be used and their behaviour |  | {nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| Any
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[OsList]]
+== Object Store List
+`<nats:os-list>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Bucket a| String |  |  | *x*{nbsp}
+| Output Mime Type a| String |  The mime type of the payload that this operation outputs. |  | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| Array of String
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[OsListBuckets]]
+== Object Store List Buckets
+`<nats:os-list-buckets>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Output Mime Type a| String |  The mime type of the payload that this operation outputs. |  | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| Array of String
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[OsPut]]
+== Object Store Put
+`<nats:os-put>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Bucket a| String |  |  | *x*{nbsp}
+| Object Name a| String |  |  | *x*{nbsp}
+| Data a| Any |  |  #[payload] | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| String
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[OsUpdateMeta]]
+== Object Store Update Meta
+`<nats:os-update-meta>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Bucket a| String |  |  | *x*{nbsp}
+| Object Name a| String |  |  | *x*{nbsp}
+| New Name a| String |  Rename the object (leave empty to keep current name) |  | {nbsp}
+| Description a| String |  New description for the object |  | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| String
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[Publish]]
+== Publish
+`<nats:publish>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Subject a| String |  |  | *x*{nbsp}
+| Payload a| Any |  |  #[payload] | {nbsp}
+| Headers a| Object |  |  | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[Request]]
+== Request
+`<nats:request>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Subject a| String |  |  | *x*{nbsp}
+| Payload a| Any |  |  #[payload] | {nbsp}
+| Headers a| Object |  |  | {nbsp}
+| Timeout (ms) a| Number |  Timeout in ms; defaults to the global default timeout |  | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Streaming Strategy a| * <<RepeatableInMemoryStream>>
+* <<RepeatableFileStoreStream>>
+* non-repeatable-stream |  Configure if repeatable streams should be used and their behaviour |  | {nbsp}
+| Target Variable a| String |  The name of a variable on which the operation's output will be placed |  | {nbsp}
+| Target Value a| String |  An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable |  #[payload] | {nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| Any
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+[[SendReply]]
+== Send Reply
+`<nats:send-reply>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Reply To a| String |  The replyTo subject from the incoming request (use attributes.replyTo) |  | *x*{nbsp}
+| Payload a| Any |  |  #[payload] | {nbsp}
+| Headers a| Object |  |  | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Error Mappings a| Array of <<ErrorMapping>> |  Set of error mappings |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+=== Throws
+
+* NATS:CONNECTIVITY {nbsp}
+* NATS:RETRY_EXHAUSTED {nbsp}
+
+
+== Sources
+
+[[JetstreamListener]]
+== JetStream Subscribe
+`<nats:jetstream-listener>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Stream a| String |  Name of the JetStream stream to consume from |  | *x*{nbsp}
+| Subject a| String |  Subject filter for the consumer (supports wildcards) |  | *x*{nbsp}
+| Durable Name a| String |  Durable consumer name â messages are tracked across restarts |  | {nbsp}
+| Batch Size a| Number |  Number of messages to fetch per pull request |  10 | {nbsp}
+| Poll Interval (ms) a| Number |  Time in milliseconds to wait for messages in each poll cycle |  5000 | {nbsp}
+| Auto Ack a| Boolean |  Automatically acknowledge messages after successful processing |  true | {nbsp}
+| Primary Node Only a| Boolean |  Whether this source should only be executed on the primary node when runnning in Cluster |  | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Streaming Strategy a| * <<RepeatableInMemoryStream>>
+* <<RepeatableFileStoreStream>>
+* non-repeatable-stream |  Configure if repeatable streams should be used and their behaviour |  | {nbsp}
+| Redelivery Policy a| <<RedeliveryPolicy>> |  Defines a policy for processing the redelivery of the same message |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| Any
+| *Attributes Type* a| <<NatsMessageAttributes>>
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+
+
+[[KvWatchListener]]
+== KV Watch
+`<nats:kv-watch-listener>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Bucket a| String |  Name of the Key-Value bucket to watch |  | *x*{nbsp}
+| Key Filter a| String |  Key filter pattern (supports wildcards: *, >). Default '>' watches all keys. |  > | {nbsp}
+| Include Deletes a| Boolean |  Include DELETE and PURGE events |  false | {nbsp}
+| Updates Only a| Boolean |  Only deliver updates (skip initial values). Set to false to receive all current values on start. |  true | {nbsp}
+| Primary Node Only a| Boolean |  Whether this source should only be executed on the primary node when runnning in Cluster |  | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Streaming Strategy a| * <<RepeatableInMemoryStream>>
+* <<RepeatableFileStoreStream>>
+* non-repeatable-stream |  Configure if repeatable streams should be used and their behaviour |  | {nbsp}
+| Redelivery Policy a| <<RedeliveryPolicy>> |  Defines a policy for processing the redelivery of the same message |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| Any
+| *Attributes Type* a| <<NatsKvWatchAttributes>>
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+
+
+[[OsWatchListener]]
+== Object Store Watch
+`<nats:os-watch-listener>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Bucket a| String |  Name of the Object Store bucket to watch |  | *x*{nbsp}
+| Include Deletes a| Boolean |  Include DELETE events (false = ignore deletes) |  false | {nbsp}
+| Updates Only a| Boolean |  Only deliver updates (skip initial values). Set to false to receive all current objects on start. |  true | {nbsp}
+| Primary Node Only a| Boolean |  Whether this source should only be executed on the primary node when runnning in Cluster |  | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Streaming Strategy a| * <<RepeatableInMemoryStream>>
+* <<RepeatableFileStoreStream>>
+* non-repeatable-stream |  Configure if repeatable streams should be used and their behaviour |  | {nbsp}
+| Redelivery Policy a| <<RedeliveryPolicy>> |  Defines a policy for processing the redelivery of the same message |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| Any
+| *Attributes Type* a| <<NatsOsWatchAttributes>>
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+
+
+[[SubscribeListener]]
+== Subscribe
+`<nats:subscribe-listener>`
+
+
+=== Parameters
+
+[%header%autowidth.spread]
+|===
+| Name | Type | Description | Default Value | Required
+| Configuration | String | The name of the configuration to use. | | *x*{nbsp}
+| Subject a| String |  NATS subject to subscribe to (supports wildcards: *, >) |  | *x*{nbsp}
+| Queue Group a| String |  Optional queue group name for load-balanced consumption |  | {nbsp}
+| Primary Node Only a| Boolean |  Whether this source should only be executed on the primary node when runnning in Cluster |  | {nbsp}
+| Config Ref a| ConfigurationProvider |  The name of the configuration to be used to execute this component |  | *x*{nbsp}
+| Streaming Strategy a| * <<RepeatableInMemoryStream>>
+* <<RepeatableFileStoreStream>>
+* non-repeatable-stream |  Configure if repeatable streams should be used and their behaviour |  | {nbsp}
+| Redelivery Policy a| <<RedeliveryPolicy>> |  Defines a policy for processing the redelivery of the same message |  | {nbsp}
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> |  A retry strategy in case of connectivity errors |  | {nbsp}
+|===
+
+=== Output
+
+[%autowidth.spread]
+|===
+| *Type* a| Any
+| *Attributes Type* a| <<NatsMessageAttributes>>
+|===
+
+=== For Configurations
+
+* <<Config>> {nbsp}
+
+
+
+== Types
+[[Reconnection]]
+=== Reconnection
+
+[cols=".^20%,.^25%,.^30%,.^15%,.^10%", options="header"]
+|======================
+| Field | Type | Description | Default Value | Required
+| Fails Deployment a| Boolean | When the application is deployed, a connectivity test is performed on all connectors. If set to true, deployment will fail if the test doesn't pass after exhausting the associated reconnection strategy |  | 
+| Reconnection Strategy a| * <<Reconnect>>
+* <<ReconnectForever>> | The reconnection strategy to use |  | 
+|======================
+
+[[Reconnect]]
+=== Reconnect
+
+[cols=".^20%,.^25%,.^30%,.^15%,.^10%", options="header"]
+|======================
+| Field | Type | Description | Default Value | Required
+| Frequency a| Number | How often (in ms) to reconnect |  | 
+| Blocking a| Boolean | If false, the reconnection strategy will run in a separate, non-blocking thread |  | 
+| Count a| Number | How many reconnection attempts to make |  | 
+|======================
+
+[[ReconnectForever]]
+=== Reconnect Forever
+
+[cols=".^20%,.^25%,.^30%,.^15%,.^10%", options="header"]
+|======================
+| Field | Type | Description | Default Value | Required
+| Frequency a| Number | How often (in ms) to reconnect |  | 
+| Blocking a| Boolean | If false, the reconnection strategy will run in a separate, non-blocking thread |  | 
+|======================
+
+[[ExpirationPolicy]]
+=== Expiration Policy
+
+[cols=".^20%,.^25%,.^30%,.^15%,.^10%", options="header"]
+|======================
+| Field | Type | Description | Default Value | Required
+| Max Idle Time a| Number | A scalar time value for the maximum amount of time a dynamic configuration instance should be allowed to be idle before it's considered eligible for expiration |  | 
+| Time Unit a| Enumeration, one of:
+
+** NANOSECONDS
+** MICROSECONDS
+** MILLISECONDS
+** SECONDS
+** MINUTES
+** HOURS
+** DAYS | A time unit that qualifies the maxIdleTime attribute |  | 
+|======================
+
+[[NatsMessageAttributes]]
+=== Nats Message Attributes
+
+[cols=".^20%,.^25%,.^30%,.^15%,.^10%", options="header"]
+|======================
+| Field | Type | Description | Default Value | Required
+| Consumer Sequence a| Number |  |  | 
+| Headers a| Object |  |  | 
+| Jet Stream a| Boolean |  |  | 
+| Reply To a| String |  |  | 
+| Stream a| String |  |  | 
+| Stream Sequence a| Number |  |  | 
+| Subject a| String |  |  | 
+|======================
+
+[[RepeatableInMemoryStream]]
+=== Repeatable In Memory Stream
+
+[cols=".^20%,.^25%,.^30%,.^15%,.^10%", options="header"]
+|======================
+| Field | Type | Description | Default Value | Required
+| Initial Buffer Size a| Number | This is the amount of memory that will be allocated in order to consume the stream and provide random access to it. If the stream contains more data than can be fit into this buffer, then it will be expanded by according to the bufferSizeIncrement attribute, with an upper limit of maxInMemorySize. |  | 
+| Buffer Size Increment a| Number | This is by how much will be buffer size by expanded if it exceeds its initial size. Setting a value of zero or lower will mean that the buffer should not expand, meaning that a STREAM_MAXIMUM_SIZE_EXCEEDED error will be raised when the buffer gets full. |  | 
+| Max Buffer Size a| Number | This is the maximum amount of memory that will be used. If more than that is used then a STREAM_MAXIMUM_SIZE_EXCEEDED error will be raised. A value lower or equal to zero means no limit. |  | 
+| Buffer Unit a| Enumeration, one of:
+
+** BYTE
+** KB
+** MB
+** GB | The unit in which all these attributes are expressed |  | 
+|======================
+
+[[RepeatableFileStoreStream]]
+=== Repeatable File Store Stream
+
+[cols=".^20%,.^25%,.^30%,.^15%,.^10%", options="header"]
+|======================
+| Field | Type | Description | Default Value | Required
+| In Memory Size a| Number | Defines the maximum memory that the stream should use to keep data in memory. If more than that is consumed then it will start to buffer the content on disk. |  | 
+| Buffer Unit a| Enumeration, one of:
+
+** BYTE
+** KB
+** MB
+** GB | The unit in which maxInMemorySize is expressed |  | 
+|======================
+
+[[RedeliveryPolicy]]
+=== Redelivery Policy
+
+[cols=".^20%,.^25%,.^30%,.^15%,.^10%", options="header"]
+|======================
+| Field | Type | Description | Default Value | Required
+| Max Redelivery Count a| Number | The maximum number of times a message can be redelivered and processed unsuccessfully before triggering process-failed-message |  | 
+| Message Digest Algorithm a| String | The secure hashing algorithm to use. If not set, the default is SHA-256. |  | 
+| Message Identifier a| <<RedeliveryPolicyMessageIdentifier>> | Defines which strategy is used to identify the messages. |  | 
+| Object Store a| ObjectStore | The object store where the redelivery counter for each message is going to be stored. |  | 
+|======================
+
+[[RedeliveryPolicyMessageIdentifier]]
+=== Redelivery Policy Message Identifier
+
+[cols=".^20%,.^25%,.^30%,.^15%,.^10%", options="header"]
+|======================
+| Field | Type | Description | Default Value | Required
+| Use Secure Hash a| Boolean | Whether to use a secure hash algorithm to identify a redelivered message |  | 
+| Id Expression a| String | Defines one or more expressions to use to determine when a message has been redelivered. This property may only be set if useSecureHash is false. |  | 
+|======================
+
+[[NatsKvWatchAttributes]]
+=== Nats Kv Watch Attributes
+
+[cols=".^20%,.^25%,.^30%,.^15%,.^10%", options="header"]
+|======================
+| Field | Type | Description | Default Value | Required
+| Bucket a| String |  |  | 
+| Created a| String |  |  | 
+| Key a| String |  |  | 
+| Operation a| String |  |  | 
+| Revision a| Number |  |  | 
+|======================
+
+[[NatsOsWatchAttributes]]
+=== Nats Os Watch Attributes
+
+[cols=".^20%,.^25%,.^30%,.^15%,.^10%", options="header"]
+|======================
+| Field | Type | Description | Default Value | Required
+| Bucket a| String |  |  | 
+| Chunks a| Number |  |  | 
+| Deleted a| Boolean |  |  | 
+| Modified a| String |  |  | 
+| Object Name a| String |  |  | 
+| Size a| Number |  |  | 
+|======================
+
+[[NatsStreamSource]]
+=== Nats Stream Source
+
+[cols=".^20%,.^25%,.^30%,.^15%,.^10%", options="header"]
+|======================
+| Field | Type | Description | Default Value | Required
+| Source Name a| String |  |  | x
+| Start Seq a| Number |  | 0 | 
+| Filter Subject a| String |  |  | 
+| Domain a| String |  |  | 
+|======================
+
+[[ErrorMapping]]
+=== Error Mapping
+
+[cols=".^20%,.^25%,.^30%,.^15%,.^10%", options="header"]
+|======================
+| Field | Type | Description | Default Value | Required
+| Source a| Enumeration, one of:
+
+** ANY
+** REDELIVERY_EXHAUSTED
+** TRANSFORMATION
+** EXPRESSION
+** SECURITY
+** CLIENT_SECURITY
+** SERVER_SECURITY
+** ROUTING
+** CONNECTIVITY
+** RETRY_EXHAUSTED
+** TIMEOUT |  |  | 
+| Target a| String |  |  | x
+|======================
+

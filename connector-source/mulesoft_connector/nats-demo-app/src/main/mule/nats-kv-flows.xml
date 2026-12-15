@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xmlns:nats="http://www.mulesoft.org/schema/mule/nats"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xsi:schemaLocation="
+        http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/nats http://www.mulesoft.org/schema/mule/nats/current/mule-nats.xsd
+        http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         7. KEY-VALUE — Create Bucket
+         POST http://localhost:8081/nats/kv/create?bucket=config-store
+         ══════════════════════════════════════════════════════════════════════ -->
+
+    <flow name="kv-create-bucket-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/kv/create"/>
+        <nats:kv-create-bucket config-ref="NATS_Config"
+            bucket="#[attributes.queryParams.bucket default 'config-store']"
+            maxHistoryPerKey="5"
+            ttlSeconds="0"/>
+        <logger level="INFO"
+            message="#['[KV CREATE] Bucket created: ' ++ payload]"/>
+    </flow>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         8. KEY-VALUE — Put
+         PUT http://localhost:8081/nats/kv/put?bucket=config-store&key=app.name
+         Body = the value to store
+         ══════════════════════════════════════════════════════════════════════ -->
+
+    <flow name="kv-put-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/kv/put" allowedMethods="PUT,POST"/>
+        <nats:kv-put config-ref="NATS_Config"
+            bucket="#[attributes.queryParams.bucket default 'config-store']"
+            key="#[attributes.queryParams.key default 'default-key']">
+            <nats:value>#[payload]</nats:value>
+        </nats:kv-put>
+        <set-payload value='#["Stored with revision: " ++ payload]'/>
+    </flow>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         9. KEY-VALUE — Get
+         GET http://localhost:8081/nats/kv/get?bucket=config-store&key=app.name
+         ══════════════════════════════════════════════════════════════════════ -->
+
+    <flow name="kv-get-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/kv/get" allowedMethods="GET"/>
+        <nats:kv-get config-ref="NATS_Config"
+            bucket="#[attributes.queryParams.bucket default 'config-store']"
+            key="#[attributes.queryParams.key default 'default-key']"/>
+        <logger level="INFO"
+            message="#['[KV GET] Value: ' ++ payload]"/>
+    </flow>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         10. KEY-VALUE — List Keys
+         GET http://localhost:8081/nats/kv/keys?bucket=config-store
+         ══════════════════════════════════════════════════════════════════════ -->
+
+    <flow name="kv-keys-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/kv/keys" allowedMethods="GET"/>
+        <nats:kv-keys config-ref="NATS_Config"
+            bucket="#[attributes.queryParams.bucket default 'config-store']"/>
+        <set-payload value="#[payload joinBy ', ']"/>
+        <logger level="INFO"
+            message="#['[KV KEYS] ' ++ payload]"/>
+    </flow>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         11. KEY-VALUE — Delete
+         DELETE http://localhost:8081/nats/kv/delete?bucket=config-store&key=app.name
+         ══════════════════════════════════════════════════════════════════════ -->
+
+    <flow name="kv-delete-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/kv/delete" allowedMethods="DELETE,POST"/>
+        <nats:kv-delete config-ref="NATS_Config"
+            bucket="#[attributes.queryParams.bucket default 'config-store']"
+            key="#[attributes.queryParams.key default 'default-key']"/>
+        <set-payload value='{"status": "deleted"}'/>
+    </flow>
+
+</mule>

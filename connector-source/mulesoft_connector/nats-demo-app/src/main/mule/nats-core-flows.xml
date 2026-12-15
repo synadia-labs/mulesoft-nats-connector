@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xmlns:nats="http://www.mulesoft.org/schema/mule/nats"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xsi:schemaLocation="
+        http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/nats http://www.mulesoft.org/schema/mule/nats/current/mule-nats.xsd
+        http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         1. CORE NATS — Subscriber (message source / listener)
+         Listens on "demo.>" and logs every message received.
+         ══════════════════════════════════════════════════════════════════════ -->
+
+    <flow name="nats-subscriber-flow">
+        <nats:subscribe-listener config-ref="NATS_Config"
+            subject="demo.>"
+            queueGroup="mule-workers"/>
+        <logger level="INFO"
+            message="#['[NATS SUB] Subject: ' ++ attributes.subject ++ ' | Payload: ' ++ payload]"/>
+    </flow>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         2. CORE NATS — Publish (fire-and-forget)
+         POST http://localhost:8081/nats/publish?subject=demo.hello
+         Body = the message payload
+         ══════════════════════════════════════════════════════════════════════ -->
+
+    <flow name="nats-publish-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/publish"/>
+        <nats:publish config-ref="NATS_Config"
+            subject="#[attributes.queryParams.subject default 'demo.test']">
+            <nats:payload>#[payload]</nats:payload>
+        </nats:publish>
+        <set-payload value='{"status": "published"}'/>
+    </flow>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         3. CORE NATS — Request / Reply
+         POST http://localhost:8081/nats/request?subject=demo.echo
+         Body = the request payload; returns the reply.
+         ══════════════════════════════════════════════════════════════════════ -->
+
+    <flow name="nats-request-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/request"/>
+        <nats:request config-ref="NATS_Config"
+            subject="#[attributes.queryParams.subject default 'demo.echo']"
+            timeoutMs="5000">
+            <nats:payload>#[payload]</nats:payload>
+        </nats:request>
+        <logger level="INFO"
+            message="#['[NATS REQ] Reply: ' ++ payload]"/>
+    </flow>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         4. CORE NATS — Echo Responder
+         Subscribes to "demo.echo" and replies with the same payload.
+         This completes the request/reply demo above.
+         ══════════════════════════════════════════════════════════════════════ -->
+
+    <flow name="nats-echo-responder-flow">
+        <nats:subscribe-listener config-ref="NATS_Config" subject="demo.echo"/>
+        <logger level="INFO"
+            message="#['[NATS ECHO] Got: ' ++ payload ++ ' — replying']"/>
+        <!-- The reply is sent automatically via the replyTo subject -->
+    </flow>
+
+</mule>

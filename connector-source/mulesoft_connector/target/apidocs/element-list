@@ -1,0 +1,5 @@
+io.synadia.nats.connector
+io.synadia.nats.connector.api
+io.synadia.nats.connector.connection
+io.synadia.nats.connector.operations
+io.synadia.nats.connector.sources
