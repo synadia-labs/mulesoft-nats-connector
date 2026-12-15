@@ -1,0 +1,73 @@
+{
+  "basicConstraints": 34,
+  "criticalExtensionOIDs": [
+    "a",
+    "mi"
+  ],
+  "extendedKeyUsage": [
+    "tincidunt",
+    "consectetur"
+  ],
+  "extensions": [
+    {
+      "criticality": false,
+      "oid": "a"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Allie",
+      "type": 94
+    }
+  ],
+  "issuerDN": {
+    "commonName": "viverra",
+    "name": "Christoper"
+  },
+  "issuerUniqueID": [
+    false,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Akilah"
+  },
+  "keyUsage": [
+    false,
+    true,
+    false
+  ],
+  "name": "Adolph",
+  "nonCriticalExtensionOIDs": [
+    "nisi",
+    "erat"
+  ],
+  "notAfter": "2024-09-23",
+  "notBefore": "2023-07-17",
+  "publicKey": {
+    "algorithm": "adipiscing",
+    "modulus": 90,
+    "params": 84,
+    "publicKey": "molestie"
+  },
+  "serialNumber": 54,
+  "serialNumberObject": {
+    "serialNumber": 16
+  },
+  "sigAlgName": "vitae",
+  "sigAlgOID": "Pellentesque",
+  "subjectAlternativeNames": [
+    {
+      "name": "Allyn",
+      "type": 85
+    }
+  ],
+  "subjectDN": {
+    "commonName": "sit",
+    "name": "Altha"
+  },
+  "subjectX500Principal": {
+    "name": "Alfredo"
+  },
+  "type": "amet",
+  "version": 64
+}

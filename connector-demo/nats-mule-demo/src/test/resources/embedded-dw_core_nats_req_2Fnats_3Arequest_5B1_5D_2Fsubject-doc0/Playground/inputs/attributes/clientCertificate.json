@@ -1,0 +1,74 @@
+{
+  "basicConstraints": 87,
+  "criticalExtensionOIDs": [
+    "sit",
+    "faucibus"
+  ],
+  "extendedKeyUsage": [
+    "viverra",
+    "Lorem",
+    "eros"
+  ],
+  "extensions": [
+    {
+      "criticality": true,
+      "oid": "sodales"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Chance",
+      "type": 55
+    }
+  ],
+  "issuerDN": {
+    "commonName": "at",
+    "name": "Adena"
+  },
+  "issuerUniqueID": [
+    true,
+    false,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Aleshia"
+  },
+  "keyUsage": [
+    true,
+    true
+  ],
+  "name": "Alba",
+  "nonCriticalExtensionOIDs": [
+    "viverra",
+    "Nunc"
+  ],
+  "notAfter": "2022-08-11",
+  "notBefore": "2023-02-06",
+  "publicKey": {
+    "algorithm": "libero",
+    "modulus": 6,
+    "params": 80,
+    "publicKey": "libero"
+  },
+  "serialNumber": 94,
+  "serialNumberObject": {
+    "serialNumber": 63
+  },
+  "sigAlgName": "lectus",
+  "sigAlgOID": "Lorem",
+  "subjectAlternativeNames": [
+    {
+      "name": "Andra",
+      "type": 7
+    }
+  ],
+  "subjectDN": {
+    "commonName": "Nunc",
+    "name": "Alaina"
+  },
+  "subjectX500Principal": {
+    "name": "Alecia"
+  },
+  "type": "consectetur",
+  "version": 72
+}

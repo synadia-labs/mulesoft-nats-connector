@@ -1,0 +1,13 @@
+{
+"ORDERID": "1234567",
+"USERID":"JOHN123",
+"STOREID":"123abc",
+"CITY":"Los Angeles",
+"STATE":"CA",
+"ITEMS": {
+    "colgate_toothpaste":7.99,
+    "seal_floss": 4.66,
+    "blue_toothbrush": 8.79
+    },
+    "TOTAL": 21.44
+}

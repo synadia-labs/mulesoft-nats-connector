@@ -1,0 +1,75 @@
+{
+  "basicConstraints": 22,
+  "criticalExtensionOIDs": [
+    "a",
+    "ut",
+    "sit"
+  ],
+  "extendedKeyUsage": [
+    "pretium",
+    "In",
+    "erat"
+  ],
+  "extensions": [
+    {
+      "criticality": false,
+      "oid": "mi"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Alice",
+      "type": 87
+    }
+  ],
+  "issuerDN": {
+    "commonName": "sodales",
+    "name": "Alejandro"
+  },
+  "issuerUniqueID": [
+    true,
+    false
+  ],
+  "issuerX500Principal": {
+    "name": "Albertine"
+  },
+  "keyUsage": [
+    true,
+    true,
+    true
+  ],
+  "name": "Damon",
+  "nonCriticalExtensionOIDs": [
+    "nunc",
+    "mi"
+  ],
+  "notAfter": "2024-03-03",
+  "notBefore": "2022-11-27",
+  "publicKey": {
+    "algorithm": "sodales",
+    "modulus": 76,
+    "params": 41,
+    "publicKey": "sed"
+  },
+  "serialNumber": 72,
+  "serialNumberObject": {
+    "serialNumber": 68
+  },
+  "sigAlgName": "nibh",
+  "sigAlgOID": "erat",
+  "subjectAlternativeNames": [
+    {
+      "name": "Ai",
+      "type": 52
+    }
+  ],
+  "subjectDN": {
+    "commonName": "Nunc",
+    "name": "Alonzo"
+  },
+  "subjectX500Principal": {
+    "name": "Aline"
+  },
+  "type": "nisi",
+  "version": 61
+}

@@ -1,0 +1,74 @@
+{
+  "basicConstraints": 34,
+  "criticalExtensionOIDs": [
+    "aliquam",
+    "eros"
+  ],
+  "extendedKeyUsage": [
+    "dui",
+    "a",
+    "lectus"
+  ],
+  "extensions": [
+    {
+      "criticality": false,
+      "oid": "tempor"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Cameron",
+      "type": 8
+    }
+  ],
+  "issuerDN": {
+    "commonName": "eget",
+    "name": "Amira"
+  },
+  "issuerUniqueID": [
+    true,
+    false,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Alia"
+  },
+  "keyUsage": [
+    true,
+    false
+  ],
+  "name": "Alexander",
+  "nonCriticalExtensionOIDs": [
+    "Fusce",
+    "erat"
+  ],
+  "notAfter": "2023-05-26",
+  "notBefore": "2025-12-06",
+  "publicKey": {
+    "algorithm": "elit",
+    "modulus": 1,
+    "params": 61,
+    "publicKey": "aliquam"
+  },
+  "serialNumber": 17,
+  "serialNumberObject": {
+    "serialNumber": 26
+  },
+  "sigAlgName": "venenatis",
+  "sigAlgOID": "at",
+  "subjectAlternativeNames": [
+    {
+      "name": "Buster",
+      "type": 46
+    }
+  ],
+  "subjectDN": {
+    "commonName": "vitae",
+    "name": "Alayna"
+  },
+  "subjectX500Principal": {
+    "name": "Christopher"
+  },
+  "type": "risus",
+  "version": 54
+}

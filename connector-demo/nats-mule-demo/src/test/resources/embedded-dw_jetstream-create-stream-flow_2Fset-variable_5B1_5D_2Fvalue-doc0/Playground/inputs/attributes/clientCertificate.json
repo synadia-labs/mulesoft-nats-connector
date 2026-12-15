@@ -1,0 +1,74 @@
+{
+  "basicConstraints": 74,
+  "criticalExtensionOIDs": [
+    "libero",
+    "ipsum"
+  ],
+  "extendedKeyUsage": [
+    "tempor",
+    "pulvinar"
+  ],
+  "extensions": [
+    {
+      "criticality": false,
+      "oid": "arcu"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Anastacia",
+      "type": 89
+    }
+  ],
+  "issuerDN": {
+    "commonName": "tincidunt",
+    "name": "Alona"
+  },
+  "issuerUniqueID": [
+    false,
+    true,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Agustina"
+  },
+  "keyUsage": [
+    false,
+    false
+  ],
+  "name": "Dale",
+  "nonCriticalExtensionOIDs": [
+    "a",
+    "at",
+    "justo"
+  ],
+  "notAfter": "2025-11-21",
+  "notBefore": "2023-10-30",
+  "publicKey": {
+    "algorithm": "nibh",
+    "modulus": 9,
+    "params": 79,
+    "publicKey": "libero"
+  },
+  "serialNumber": 75,
+  "serialNumberObject": {
+    "serialNumber": 16
+  },
+  "sigAlgName": "ut",
+  "sigAlgOID": "eget",
+  "subjectAlternativeNames": [
+    {
+      "name": "Clyde",
+      "type": 4
+    }
+  ],
+  "subjectDN": {
+    "commonName": "Aliquam",
+    "name": "Alma"
+  },
+  "subjectX500Principal": {
+    "name": "Alden"
+  },
+  "type": "erat",
+  "version": 12
+}

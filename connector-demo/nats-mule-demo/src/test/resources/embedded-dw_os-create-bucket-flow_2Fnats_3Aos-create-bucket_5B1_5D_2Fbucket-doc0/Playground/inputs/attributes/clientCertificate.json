@@ -1,0 +1,75 @@
+{
+  "basicConstraints": 91,
+  "criticalExtensionOIDs": [
+    "sodales",
+    "ipsum"
+  ],
+  "extendedKeyUsage": [
+    "ac",
+    "at",
+    "sodales"
+  ],
+  "extensions": [
+    {
+      "criticality": false,
+      "oid": "arcu"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Dante",
+      "type": 23
+    }
+  ],
+  "issuerDN": {
+    "commonName": "a",
+    "name": "Damion"
+  },
+  "issuerUniqueID": [
+    true,
+    false,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Buddy"
+  },
+  "keyUsage": [
+    true,
+    false
+  ],
+  "name": "Byron",
+  "nonCriticalExtensionOIDs": [
+    "sit",
+    "pretium",
+    "dolor"
+  ],
+  "notAfter": "2023-07-23",
+  "notBefore": "2025-03-09",
+  "publicKey": {
+    "algorithm": "tempor",
+    "modulus": 0,
+    "params": 14,
+    "publicKey": "vitae"
+  },
+  "serialNumber": 92,
+  "serialNumberObject": {
+    "serialNumber": 83
+  },
+  "sigAlgName": "dolor",
+  "sigAlgOID": "Fusce",
+  "subjectAlternativeNames": [
+    {
+      "name": "Damian",
+      "type": 17
+    }
+  ],
+  "subjectDN": {
+    "commonName": "nisi",
+    "name": "Cristopher"
+  },
+  "subjectX500Principal": {
+    "name": "Alfredia"
+  },
+  "type": "mi",
+  "version": 45
+}

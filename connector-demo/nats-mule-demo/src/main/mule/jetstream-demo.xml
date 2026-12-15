@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xmlns:nats="http://www.mulesoft.org/schema/mule/nats"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xsi:schemaLocation="
+        http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/nats http://www.mulesoft.org/schema/mule/nats/current/mule-nats.xsd
+        http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+
+    <!--
+        JetStream Create Stream:
+        POST http://localhost:8999/nats/js/create?stream_name=ORDERS
+        Body: { "subjects": "orders.>", "storage": "File", "replicas": 1, "description": "some description" }
+    -->
+    <flow name="jetstream-create-stream-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/js/create" doc:name="HTTP POST" allowedMethods="POST">
+            <reconnect/>
+        </http:listener>
+        <set-variable variableName="requestBody" value="#[payload]" doc:name="Store JSON payload"/>
+        <logger level="INFO" doc:name="Log Request"
+            message="#[output text/plain --- '[JS] Create stream request - stream_name=' ++ (attributes.queryParams.stream_name default 'ORDERS') ++ ', payload=' ++ write(vars.requestBody, 'application/json')]"/>
+        <nats:js-create-stream config-ref="NATS_CONFIG" doc:name="JetStream Create Stream"
+            streamName="#[attributes.queryParams.stream_name default 'ORDERS']"
+            subjects="#[vars.requestBody.subjects default 'orders.>']"
+            description="#[vars.requestBody.description]"
+            storageType="#[vars.requestBody.storage default 'File']"
+            replicas="#[if (vars.requestBody.replicas == 1) 'ONE' else if (vars.requestBody.replicas == 3) 'THREE' else if (vars.requestBody.replicas == 5) 'FIVE' else 'ONE']"/>
+        <logger level="INFO" doc:name="Log Created"
+            message="#['[JS] Stream created: ' ++ payload]"/>
+    </flow>
+
+    <!-- JetStream Delete Stream: DELETE http://localhost:8999/nats/js/delete-stream?stream=ORDERS -->
+    <flow name="jetstream-delete-stream-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/js/delete-stream" allowedMethods="DELETE,POST" doc:name="HTTP DELETE"/>
+        <nats:js-delete-stream config-ref="NATS_CONFIG" doc:name="JetStream Delete Stream"
+            streamName="#[attributes.queryParams.stream default 'ORDERS']"/>
+        <logger level="INFO" doc:name="Log Deleted"
+            message="#['[JS] Stream deleted: ' ++ payload]"/>
+    </flow>
+
+    <!-- JetStream Publish: POST http://localhost:8999/nats/js/publish?subject=orders.new -->
+    <flow name="jetstream-publish-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/js/publish" doc:name="HTTP POST"/>
+        <set-variable variableName="incomingPayload" value="#[payload]" doc:name="Store payload"/>
+        <logger level="INFO" doc:name="Log Request"
+            message="#[output text/plain --- '[JS] Stream Message publish, subject: ' ++ (attributes.queryParams.subject default 'orders.new') ++ ', payload=' ++ write(vars.incomingPayload, 'application/json')]"/>
+        <nats:js-publish config-ref="NATS_CONFIG" doc:name="JetStream Publish"
+            subject="#[attributes.queryParams.subject default 'orders.new']">
+            <nats:payload>#[payload]</nats:payload>
+        </nats:js-publish>
+        <logger level="INFO" doc:name="Log Ack"
+            message="#['[JS PUB] Ack: ' ++ payload]"/>
+    </flow>
+
+    <!-- JetStream Consumer — pull-based on ORDERS stream -->
+    <flow name="jetstream-consumer-flow">
+        <nats:jetstream-listener config-ref="NATS_CONFIG" doc:name="JetStream Subscribe"
+            stream="orders_stream"
+            subject="orders.>"
+            durableName="mule-order-processor"
+            batchSize="10"
+            pollIntervalMs="3000"
+            autoAck="true"/>
+        <logger level="INFO" doc:name="Log Message"
+            message="#[output text/plain --- '[JS] Stream - Got NEW ORDER message: ' ++ (attributes.stream default '?') ++ ' | Seq: ' ++ (attributes.streamSequence default 0) ++ ' | ' ++ payload]"/>
+    </flow>
+
+    <!-- JetStream List Streams: GET http://localhost:8999/nats/js/list-streams -->
+    <flow name="jetstream-list-streams-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/js/list-streams" allowedMethods="GET" doc:name="HTTP GET"/>
+        <nats:js-list-streams config-ref="NATS_CONFIG" doc:name="JetStream List Streams"/>
+        <set-payload value="#[payload joinBy ', ']" doc:name="Format List"/>
+    </flow>
+
+    <!-- JetStream Stream Info: GET http://localhost:8999/nats/js/stream-info?stream=ORDERS -->
+    <flow name="jetstream-stream-info-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/js/stream-info" allowedMethods="GET" doc:name="HTTP GET"/>
+        <logger level="INFO" doc:name="Logger" message="#[output text/plain --- 'Getting stream info for stream: ' ++ attributes.queryParams.stream]"/>
+        <nats:js-stream-info config-ref="NATS_CONFIG" doc:name="JetStream Stream Info"
+            streamName="#[attributes.queryParams.stream default 'ORDERS']"/>
+        <logger level="INFO" doc:name="Log Info"
+            message="#['[JS] Stream info: ' ++ payload]"/>
+    </flow>
+
+    <!-- JetStream Purge Stream: POST http://localhost:8999/nats/js/purge-stream?stream=ORDERS -->
+    <flow name="jetstream-purge-stream-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/js/purge-stream" allowedMethods="POST,DELETE" doc:name="HTTP POST"/>
+        <nats:js-purge-stream config-ref="NATS_CONFIG" doc:name="JetStream Purge Stream"
+            streamName="#[attributes.queryParams.stream default 'ORDERS']"/>
+        <logger level="INFO" doc:name="Log Purged"
+            message="#['[JS] Stream purged: ' ++ payload]"/>
+    </flow>
+
+    <!-- JetStream View Stream: GET http://localhost:8999/nats/js/view-stream?stream=ORDERS&max=50 -->
+    <flow name="jetstream-view-stream-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/js/view-stream" allowedMethods="GET" doc:name="HTTP GET"/>
+        <logger level="INFO" doc:name="Log Request"
+            message="#[output text/plain --- '[JS] View stream: ' ++ (attributes.queryParams.stream default 'ORDERS')]"/>
+        <nats:js-view-stream config-ref="NATS_CONFIG" doc:name="JetStream View Stream"
+            streamName="#[attributes.queryParams.stream default 'ORDERS']"
+            maxMessages="#[attributes.queryParams.max default '100']"/>
+    </flow>
+
+    <!--
+        JetStream Get Message by sequence:
+        GET http://localhost:8999/nats/js/get-message?stream=ORDERS&seq=1
+
+        By last for subject:
+        GET http://localhost:8999/nats/js/get-message?stream=ORDERS&lastBySubject=orders.new
+
+        By first for subject:
+        GET http://localhost:8999/nats/js/get-message?stream=ORDERS&firstBySubject=orders.new
+
+        Next for subject after sequence:
+        GET http://localhost:8999/nats/js/get-message?stream=ORDERS&seq=5&nextBySubject=orders.new
+    -->
+    <flow name="jetstream-get-message-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/js/get-message" allowedMethods="GET" doc:name="HTTP GET"/>
+        <nats:js-get-message config-ref="NATS_CONFIG" doc:name="JetStream Get Message"
+            streamName="#[attributes.queryParams.stream default 'ORDERS']"
+            sequence="#[attributes.queryParams.seq]"
+            lastBySubject="#[attributes.queryParams.lastBySubject]"
+            firstBySubject="#[attributes.queryParams.firstBySubject]"
+            nextBySubject="#[attributes.queryParams.nextBySubject]"/>
+    </flow>
+
+</mule>

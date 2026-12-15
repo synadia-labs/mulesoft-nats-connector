@@ -1,0 +1,73 @@
+{
+  "basicConstraints": 47,
+  "criticalExtensionOIDs": [
+    "at",
+    "faucibus"
+  ],
+  "extendedKeyUsage": [
+    "Aliquam",
+    "molestie"
+  ],
+  "extensions": [
+    {
+      "criticality": true,
+      "oid": "elit"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Abdul",
+      "type": 33
+    }
+  ],
+  "issuerDN": {
+    "commonName": "lorem",
+    "name": "Abe"
+  },
+  "issuerUniqueID": [
+    true,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Carmine"
+  },
+  "keyUsage": [
+    false,
+    true,
+    false
+  ],
+  "name": "Cyril",
+  "nonCriticalExtensionOIDs": [
+    "erat",
+    "molestie"
+  ],
+  "notAfter": "2024-01-04",
+  "notBefore": "2026-04-07",
+  "publicKey": {
+    "algorithm": "dolor",
+    "modulus": 88,
+    "params": 1,
+    "publicKey": "tempor"
+  },
+  "serialNumber": 20,
+  "serialNumberObject": {
+    "serialNumber": 43
+  },
+  "sigAlgName": "molestie",
+  "sigAlgOID": "sed",
+  "subjectAlternativeNames": [
+    {
+      "name": "Clark",
+      "type": 26
+    }
+  ],
+  "subjectDN": {
+    "commonName": "pretium",
+    "name": "Cedrick"
+  },
+  "subjectX500Principal": {
+    "name": "Alva"
+  },
+  "type": "sodales",
+  "version": 31
+}

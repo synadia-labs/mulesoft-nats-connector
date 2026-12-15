@@ -1,0 +1,76 @@
+{
+  "basicConstraints": 53,
+  "criticalExtensionOIDs": [
+    "lectus",
+    "dictum",
+    "sit"
+  ],
+  "extendedKeyUsage": [
+    "dolor",
+    "Aliquam",
+    "a"
+  ],
+  "extensions": [
+    {
+      "criticality": false,
+      "oid": "mi"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Amal",
+      "type": 81
+    }
+  ],
+  "issuerDN": {
+    "commonName": "dictum",
+    "name": "Burton"
+  },
+  "issuerUniqueID": [
+    true,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Dane"
+  },
+  "keyUsage": [
+    true,
+    false,
+    true
+  ],
+  "name": "Casey",
+  "nonCriticalExtensionOIDs": [
+    "arcu",
+    "justo",
+    "risus"
+  ],
+  "notAfter": "2026-09-20",
+  "notBefore": "2022-08-31",
+  "publicKey": {
+    "algorithm": "arcu",
+    "modulus": 91,
+    "params": 6,
+    "publicKey": "mi"
+  },
+  "serialNumber": 19,
+  "serialNumberObject": {
+    "serialNumber": 91
+  },
+  "sigAlgName": "felis",
+  "sigAlgOID": "arcu",
+  "subjectAlternativeNames": [
+    {
+      "name": "Alisia",
+      "type": 20
+    }
+  ],
+  "subjectDN": {
+    "commonName": "felis",
+    "name": "Albert"
+  },
+  "subjectX500Principal": {
+    "name": "Cornell"
+  },
+  "type": "Nunc",
+  "version": 9
+}

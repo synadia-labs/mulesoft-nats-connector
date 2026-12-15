@@ -1,0 +1,6 @@
+{
+    "subjects":"orders.>",
+    "storage":"File",
+    "replicas":1,
+    "description":"some description"
+}

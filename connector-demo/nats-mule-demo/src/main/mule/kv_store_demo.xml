@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xmlns:nats="http://www.mulesoft.org/schema/mule/nats"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xsi:schemaLocation="
+        http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/nats http://www.mulesoft.org/schema/mule/nats/current/mule-nats.xsd
+        http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+
+    <!-- KV Create Bucket: POST http://localhost:8081/nats/kv/create?bucket=config-store -->
+    <flow name="kv-create-bucket-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/kv/create" doc:name="HTTP POST"/>
+        <nats:kv-create-bucket config-ref="NATS_CONFIG" doc:name="KV Create Bucket"
+            bucket="#[attributes.queryParams.bucket default 'config-store']"
+            maxHistoryPerKey="5"
+            ttlSeconds="0"/>
+        <logger level="INFO" doc:name="Log"
+            message="#['[KV] Bucket created: ' ++ payload]"/>
+    </flow>
+
+    <!-- KV Put: PUT http://localhost:8081/nats/kv/put?bucket=config-store&key=app.name -->
+    <flow name="kv-put-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/kv/put" allowedMethods="PUT,POST" doc:name="HTTP PUT"/>
+        <nats:kv-put config-ref="NATS_CONFIG" doc:name="KV Put"
+            bucket="#[attributes.queryParams.bucket default 'config-store']"
+            key="#[attributes.queryParams.key default 'default-key']">
+            <nats:value>#[payload]</nats:value>
+        </nats:kv-put>
+        <set-payload value='#["Stored with revision: " ++ payload]' doc:name="Response"/>
+    </flow>
+
+    <!-- KV Update (CAS): PUT http://localhost:8999/nats/kv/update?bucket=orders_bucket&key=mykey&revision=3 -->
+    <flow name="kv-update-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/kv/update" allowedMethods="PUT,POST" doc:name="HTTP PUT"/>
+        <nats:kv-update config-ref="NATS_CONFIG" doc:name="KV Update"
+            bucket="#[attributes.queryParams.bucket default 'config-store']"
+            key="#[attributes.queryParams.key default 'default-key']"
+            expectedRevision="#[attributes.queryParams.revision default '1']">
+            <nats:value>#[payload]</nats:value>
+        </nats:kv-update>
+        <set-payload value='#[output text/plain --- "Updated with new revision: " ++ payload]' doc:name="Response"/>
+    </flow>
+
+    <!-- KV Get: GET http://localhost:8081/nats/kv/get?bucket=config-store&key=app.name -->
+    <flow name="kv-get-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/kv/get" allowedMethods="GET" doc:name="HTTP GET"/>
+        <nats:kv-get config-ref="NATS_CONFIG" doc:name="KV Get"
+            bucket="#[attributes.queryParams.bucket default 'config-store']"
+            key="#[attributes.queryParams.key default 'default-key']"/>
+        <logger level="INFO" doc:name="Log"
+            message="#['[KV] Value: ' ++ payload]"/>
+    </flow>
+
+    <!-- KV Keys: GET http://localhost:8081/nats/kv/keys?bucket=config-store -->
+    <flow name="kv-keys-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/kv/keys" allowedMethods="GET" doc:name="HTTP GET"/>
+        <nats:kv-keys config-ref="NATS_CONFIG" doc:name="KV Keys"
+            bucket="#[attributes.queryParams.bucket default 'config-store']"/>
+        <set-payload value="#[payload joinBy ', ']" doc:name="Format Keys"/>
+    </flow>
+
+    <!-- KV Delete: DELETE http://localhost:8081/nats/kv/delete?bucket=config-store&key=app.name -->
+    <flow name="kv-delete-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/kv/delete" allowedMethods="DELETE,POST" doc:name="HTTP DELETE"/>
+        <set-variable variableName="deleteBucket" value="#[attributes.queryParams.bucket default 'config-store']" doc:name="Store bucket"/>
+        <set-variable variableName="deleteKey" value="#[attributes.queryParams.key default 'default-key']" doc:name="Store key"/>
+        <logger level="INFO" doc:name="Log Before Delete"
+            message="#[output text/plain --- 'Deleting key: ' ++ vars.deleteKey ++ ' from bucket: ' ++ vars.deleteBucket]"/>
+        <nats:kv-delete config-ref="NATS_CONFIG" doc:name="KV Delete"
+            bucket="#[vars.deleteBucket]"
+            key="#[vars.deleteKey]"
+            purge="true"/>
+        <logger level="INFO" doc:name="Log Delete Result"
+            message="#[output text/plain --- 'Delete result: ' ++ payload]"/>
+        <set-payload value='{"status": "deleted"}' doc:name="Response"/>
+    </flow>
+
+    <!-- KV List Buckets: GET http://localhost:8999/nats/kv/list-buckets -->
+    <flow name="kv-list-buckets-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/kv/list-buckets" allowedMethods="GET" doc:name="HTTP GET"/>
+        <nats:kv-list-buckets config-ref="NATS_CONFIG" doc:name="KV List Buckets"/>
+        <set-payload value="#[payload joinBy ', ']" doc:name="Format List"/>
+    </flow>
+
+    <!-- KV Delete Bucket: DELETE http://localhost:8999/nats/kv/delete-bucket?bucket=config-store -->
+    <flow name="kv-delete-bucket-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/kv/delete-bucket" allowedMethods="DELETE,POST" doc:name="HTTP DELETE"/>
+        <nats:kv-delete-bucket config-ref="NATS_CONFIG" doc:name="KV Delete Bucket"
+            bucket="#[attributes.queryParams.bucket default 'config-store']"/>
+        <set-payload value='#[output text/plain --- "Bucket deleted: " ++ attributes.queryParams.bucket]' doc:name="Response"/>
+    </flow>
+
+    <!-- KV Watcher — watches all key changes in a bucket -->
+    <flow name="kv-watch-flow">
+        <nats:kv-watch-listener config-ref="NATS_CONFIG" doc:name="KV Watch"
+            bucket="orders_bucket"
+            keyFilter=">"
+            includeDeletes="true"
+            updatesOnly="true"/>
+        <logger level="INFO" doc:name="Log KV Event"
+            message="#[output text/plain --- '[KV WATCH] bucket=' ++ attributes.bucket ++ ', key=' ++ attributes.key ++ ', op=' ++ attributes.operation ++ ', rev=' ++ attributes.revision ++ ', data=' ++ payload]"/>
+    </flow>
+
+</mule>

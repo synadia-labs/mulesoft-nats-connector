@@ -1,0 +1,75 @@
+{
+  "basicConstraints": 8,
+  "criticalExtensionOIDs": [
+    "nisi",
+    "erat"
+  ],
+  "extendedKeyUsage": [
+    "tincidunt",
+    "erat",
+    "aliquam"
+  ],
+  "extensions": [
+    {
+      "criticality": false,
+      "oid": "ut"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Danilo",
+      "type": 52
+    }
+  ],
+  "issuerDN": {
+    "commonName": "dolor",
+    "name": "Carlos"
+  },
+  "issuerUniqueID": [
+    true,
+    true,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Cristobal"
+  },
+  "keyUsage": [
+    true,
+    true,
+    true
+  ],
+  "name": "Alberta",
+  "nonCriticalExtensionOIDs": [
+    "molestie",
+    "sodales"
+  ],
+  "notAfter": "2022-06-04",
+  "notBefore": "2023-09-17",
+  "publicKey": {
+    "algorithm": "convallis",
+    "modulus": 77,
+    "params": 49,
+    "publicKey": "dolor"
+  },
+  "serialNumber": 67,
+  "serialNumberObject": {
+    "serialNumber": 33
+  },
+  "sigAlgName": "libero",
+  "sigAlgOID": "semper",
+  "subjectAlternativeNames": [
+    {
+      "name": "Chance",
+      "type": 1
+    }
+  ],
+  "subjectDN": {
+    "commonName": "pulvinar",
+    "name": "Carroll"
+  },
+  "subjectX500Principal": {
+    "name": "Collin"
+  },
+  "type": "lorem",
+  "version": 73
+}

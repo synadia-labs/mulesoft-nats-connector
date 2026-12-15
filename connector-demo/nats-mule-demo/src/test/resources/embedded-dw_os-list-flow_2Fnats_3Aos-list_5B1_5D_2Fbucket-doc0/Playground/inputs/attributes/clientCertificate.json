@@ -1,0 +1,72 @@
+{
+  "basicConstraints": 55,
+  "criticalExtensionOIDs": [
+    "dui",
+    "venenatis"
+  ],
+  "extendedKeyUsage": [
+    "faucibus",
+    "In"
+  ],
+  "extensions": [
+    {
+      "criticality": false,
+      "oid": "aliquam"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Alex",
+      "type": 59
+    }
+  ],
+  "issuerDN": {
+    "commonName": "tincidunt",
+    "name": "Damien"
+  },
+  "issuerUniqueID": [
+    false,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Danial"
+  },
+  "keyUsage": [
+    false,
+    true
+  ],
+  "name": "Allen",
+  "nonCriticalExtensionOIDs": [
+    "tempor",
+    "pulvinar"
+  ],
+  "notAfter": "2025-12-04",
+  "notBefore": "2023-03-20",
+  "publicKey": {
+    "algorithm": "dui",
+    "modulus": 96,
+    "params": 51,
+    "publicKey": "venenatis"
+  },
+  "serialNumber": 75,
+  "serialNumberObject": {
+    "serialNumber": 49
+  },
+  "sigAlgName": "venenatis",
+  "sigAlgOID": "pulvinar",
+  "subjectAlternativeNames": [
+    {
+      "name": "Alva",
+      "type": 54
+    }
+  ],
+  "subjectDN": {
+    "commonName": "ac",
+    "name": "Agnes"
+  },
+  "subjectX500Principal": {
+    "name": "Ahmed"
+  },
+  "type": "consectetur",
+  "version": 15
+}

@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<types:mule xmlns:types="http://www.mulesoft.org/schema/mule/types">
+  <types:catalog>
+    <types:type name="stream_create_sample" format="json">
+      <types:shape format="weave" example="user-sample-data/stream_sample.json"><![CDATA[%dw 2.0
+
+type stream_create_sample = {|
+  subjects: String, 
+  storage: String, 
+  replicas: Number {"typeId": "int"}, 
+  description: String
+|} {"example": "{\\\"subjects\\\":\\\"orders.>\\\",\\\"storage\\\":\\\"File\\\",\\\"replicas\\\":1,\\\"description\\\":\\\"some description\\\"}"}
+
+]]></types:shape>
+    </types:type>
+    <types:type name="order_sample_data" format="json">
+      <types:shape format="weave" example="user-sample-data/order_sample.json"><![CDATA[%dw 2.0
+
+type order_sample_data = {|
+  ORDERID: String, 
+  USERID: String, 
+  STOREID: String, 
+  CITY: String, 
+  STATE: String, 
+  ITEMS: {|
+    colgate_toothpaste: Number {"typeId": "double"}, 
+    seal_floss: Number {"typeId": "double"}, 
+    blue_toothbrush: Number {"typeId": "double"}
+  |}, 
+  TOTAL: Number {"typeId": "double"}
+|} {"example": "{\\\"ORDERID\\\":\\\"1234567\\\",\\\"USERID\\\":\\\"JOHN123\\\",\\\"STOREID\\\":\\\"123abc\\\",\\\"CITY\\\":\\\"Los Angeles\\\",\\\"STATE\\\":\\\"CA\\\",\\\"ITEMS\\\":{\\\"colgate_toothpaste\\\":7.99,\\\"seal_floss\\\":4.66,\\\"blue_toothbrush\\\":8.79},\\\"TOTAL\\\":21.44}"}
+
+]]></types:shape>
+    </types:type>
+  </types:catalog>
+  <types:enrichment select="#hczelj">
+    <types:processor-declaration>
+      <types:input-event>
+        <types:message>
+          <types:payload type="stream_create_sample"/>
+        </types:message>
+      </types:input-event>
+    </types:processor-declaration>
+    <types:operation-declaration>
+      <types:inputs>
+        <types:parameter name="subjects" type="stream_create_sample"/>
+      </types:inputs>
+    </types:operation-declaration>
+  </types:enrichment>
+  <types:enrichment select="#ohiqla">
+    <types:processor-declaration>
+      <types:input-event>
+        <types:message>
+          <types:payload type="stream_create_sample"/>
+        </types:message>
+      </types:input-event>
+    </types:processor-declaration>
+    <types:operation-declaration>
+      <types:inputs>
+        <types:parameter name="subjects" type="stream_create_sample"/>
+      </types:inputs>
+    </types:operation-declaration>
+  </types:enrichment>
+  <types:enrichment select="#hytalu">
+    <types:processor-declaration>
+      <types:input-event>
+        <types:message>
+          <types:payload type="order_sample_data"/>
+        </types:message>
+      </types:input-event>
+    </types:processor-declaration>
+  </types:enrichment>
+</types:mule>

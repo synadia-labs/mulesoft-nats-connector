@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xmlns:nats="http://www.mulesoft.org/schema/mule/nats"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xsi:schemaLocation="
+        http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/nats http://www.mulesoft.org/schema/mule/nats/current/mule-nats.xsd
+        http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+
+    <!-- OS Create Bucket: POST http://localhost:8081/nats/os/create?bucket=file-store -->
+    <flow name="os-create-bucket-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/os/create" doc:name="HTTP POST" allowedMethods="GET,POST"/>
+        <nats:os-create-bucket config-ref="NATS_CONFIG" doc:name="OS Create Bucket"
+            bucket="#[attributes.queryParams.bucket default 'file-store']"/>
+        <logger level="INFO" doc:name="Log"
+            message="#['[OS] Bucket created: ' ++ payload]"/>
+    </flow>
+
+    <!-- OS Put: PUT http://localhost:8081/nats/os/put?bucket=file-store&name=readme.txt -->
+    <flow name="os-put-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/os/put" allowedMethods="PUT,POST" doc:name="HTTP PUT"/>
+        <nats:os-put config-ref="NATS_CONFIG" doc:name="OS Put"
+            bucket="#[attributes.queryParams.bucket default 'file-store']"
+            name="#[attributes.queryParams.name default 'unnamed']">
+            <nats:data>#[payload]</nats:data>
+        </nats:os-put>
+        <set-payload value='#["Stored object: " ++ payload]' doc:name="Response"/>
+    </flow>
+
+    <!-- OS Get: GET http://localhost:8081/nats/os/get?bucket=file-store&name=readme.txt -->
+    <flow name="os-get-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/os/get" allowedMethods="GET" doc:name="HTTP GET"/>
+        <nats:os-get config-ref="NATS_CONFIG" doc:name="OS Get"
+            bucket="#[attributes.queryParams.bucket default 'file-store']"
+            name="#[attributes.queryParams.name default 'unnamed']"/>
+        <logger level="INFO" doc:name="Log"
+            message="#['[OS] Object retrieved']"/>
+    </flow>
+
+    <!-- OS List: GET http://localhost:8081/nats/os/list?bucket=file-store -->
+    <flow name="os-list-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/os/list" allowedMethods="GET" doc:name="HTTP GET"/>
+        <nats:os-list config-ref="NATS_CONFIG" doc:name="OS List"
+            bucket="#[attributes.queryParams.bucket default 'file-store']"/>
+        <set-payload value="#[payload joinBy ', ']" doc:name="Format List"/>
+    </flow>
+
+    <!-- OS Update Meta: PUT http://localhost:8999/nats/os/update-meta?bucket=file-store&name=readme.txt&description=Updated+readme -->
+    <flow name="os-update-meta-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/os/update-meta" allowedMethods="PUT,POST" doc:name="HTTP PUT"/>
+        <nats:os-update-meta config-ref="NATS_CONFIG" doc:name="OS Update Meta"
+            bucket="#[attributes.queryParams.bucket default 'file-store']"
+            name="#[attributes.queryParams.name default 'unnamed']"
+            newName="#[attributes.queryParams.newName]"
+            description="#[attributes.queryParams.description]"/>
+        <logger level="INFO" doc:name="Log Update"
+            message="#[output text/plain --- '[OS] Meta updated: ' ++ payload]"/>
+    </flow>
+
+    <!-- OS Delete: DELETE http://localhost:8081/nats/os/delete?bucket=file-store&name=readme.txt -->
+    <flow name="os-delete-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/os/delete" allowedMethods="DELETE,POST" doc:name="HTTP DELETE"/>
+        <nats:os-delete config-ref="NATS_CONFIG" doc:name="OS Delete"
+            bucket="#[attributes.queryParams.bucket default 'file-store']"
+            name="#[attributes.queryParams.name default 'unnamed']"/>
+        <set-payload value='{"status": "deleted"}' doc:name="Response"/>
+    </flow>
+
+    <!-- OS List Buckets: GET http://localhost:8999/nats/os/list-buckets -->
+    <flow name="os-list-buckets-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/os/list-buckets" allowedMethods="GET" doc:name="HTTP GET"/>
+        <nats:os-list-buckets config-ref="NATS_CONFIG" doc:name="OS List Buckets"/>
+        <set-payload value="#[payload joinBy ', ']" doc:name="Format List"/>
+    </flow>
+
+    <!-- OS Delete Bucket: DELETE http://localhost:8999/nats/os/delete-bucket?bucket=file-store -->
+    <flow name="os-delete-bucket-flow">
+        <http:listener config-ref="HTTP_Listener_Config" path="/nats/os/delete-bucket" allowedMethods="DELETE,POST" doc:name="HTTP DELETE"/>
+        <nats:os-delete-bucket config-ref="NATS_CONFIG" doc:name="OS Delete Bucket"
+            bucket="#[attributes.queryParams.bucket default 'file-store']"/>
+        <set-payload value='#[output text/plain --- "Bucket deleted: " ++ attributes.queryParams.bucket]' doc:name="Response"/>
+    </flow>
+
+    <!-- OS Watcher — watches all object changes in a bucket -->
+    <flow name="os-watch-flow">
+        <nats:os-watch-listener config-ref="NATS_CONFIG" doc:name="OS Watch"
+            bucket="file-store"
+            includeDeletes="true"
+            updatesOnly="true"/>
+        <logger level="INFO" doc:name="Log OS Event"
+            message="#[output text/plain --- '[OS WATCH] bucket=' ++ attributes.bucket ++ ', object=' ++ attributes.objectName ++ ', size=' ++ attributes.size ++ ', deleted=' ++ attributes.deleted ++ ', data=' ++ payload]"/>
+    </flow>
+
+</mule>

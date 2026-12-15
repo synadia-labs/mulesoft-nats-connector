@@ -1,0 +1,76 @@
+{
+  "basicConstraints": 31,
+  "criticalExtensionOIDs": [
+    "ipsum",
+    "at"
+  ],
+  "extendedKeyUsage": [
+    "a",
+    "justo",
+    "lectus"
+  ],
+  "extensions": [
+    {
+      "criticality": true,
+      "oid": "dictum"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Amparo",
+      "type": 88
+    }
+  ],
+  "issuerDN": {
+    "commonName": "a",
+    "name": "Cesar"
+  },
+  "issuerUniqueID": [
+    false,
+    false,
+    false
+  ],
+  "issuerX500Principal": {
+    "name": "Burl"
+  },
+  "keyUsage": [
+    true,
+    true,
+    true
+  ],
+  "name": "Aline",
+  "nonCriticalExtensionOIDs": [
+    "justo",
+    "eget",
+    "elit"
+  ],
+  "notAfter": "2025-06-01",
+  "notBefore": "2025-10-21",
+  "publicKey": {
+    "algorithm": "sed",
+    "modulus": 56,
+    "params": 94,
+    "publicKey": "elit"
+  },
+  "serialNumber": 24,
+  "serialNumberObject": {
+    "serialNumber": 11
+  },
+  "sigAlgName": "erat",
+  "sigAlgOID": "convallis",
+  "subjectAlternativeNames": [
+    {
+      "name": "Aleshia",
+      "type": 10
+    }
+  ],
+  "subjectDN": {
+    "commonName": "eget",
+    "name": "Albert"
+  },
+  "subjectX500Principal": {
+    "name": "Andera"
+  },
+  "type": "nunc",
+  "version": 29
+}

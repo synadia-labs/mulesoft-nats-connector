@@ -1,0 +1,75 @@
+{
+  "basicConstraints": 18,
+  "criticalExtensionOIDs": [
+    "libero",
+    "nisi"
+  ],
+  "extendedKeyUsage": [
+    "elit",
+    "a",
+    "Pellentesque"
+  ],
+  "extensions": [
+    {
+      "criticality": false,
+      "oid": "amet"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Dalton",
+      "type": 90
+    }
+  ],
+  "issuerDN": {
+    "commonName": "aliquam",
+    "name": "Curtis"
+  },
+  "issuerUniqueID": [
+    true,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Alessandra"
+  },
+  "keyUsage": [
+    true,
+    false,
+    true
+  ],
+  "name": "Alysha",
+  "nonCriticalExtensionOIDs": [
+    "amet",
+    "Pellentesque",
+    "Nunc"
+  ],
+  "notAfter": "2024-09-28",
+  "notBefore": "2024-07-09",
+  "publicKey": {
+    "algorithm": "ipsum",
+    "modulus": 55,
+    "params": 92,
+    "publicKey": "tincidunt"
+  },
+  "serialNumber": 10,
+  "serialNumberObject": {
+    "serialNumber": 97
+  },
+  "sigAlgName": "erat",
+  "sigAlgOID": "at",
+  "subjectAlternativeNames": [
+    {
+      "name": "Buddy",
+      "type": 30
+    }
+  ],
+  "subjectDN": {
+    "commonName": "dolor",
+    "name": "Alda"
+  },
+  "subjectX500Principal": {
+    "name": "Carroll"
+  },
+  "type": "at",
+  "version": 33
+}

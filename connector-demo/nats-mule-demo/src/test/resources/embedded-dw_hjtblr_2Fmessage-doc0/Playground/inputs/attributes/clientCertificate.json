@@ -1,0 +1,72 @@
+{
+  "basicConstraints": 54,
+  "criticalExtensionOIDs": [
+    "viverra",
+    "elit"
+  ],
+  "extendedKeyUsage": [
+    "sit",
+    "eros"
+  ],
+  "extensions": [
+    {
+      "criticality": false,
+      "oid": "sodales"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Agueda",
+      "type": 69
+    }
+  ],
+  "issuerDN": {
+    "commonName": "faucibus",
+    "name": "Cristopher"
+  },
+  "issuerUniqueID": [
+    true,
+    false
+  ],
+  "issuerX500Principal": {
+    "name": "Alberta"
+  },
+  "keyUsage": [
+    true,
+    true
+  ],
+  "name": "Altagracia",
+  "nonCriticalExtensionOIDs": [
+    "ac",
+    "amet"
+  ],
+  "notAfter": "2024-04-22",
+  "notBefore": "2024-10-19",
+  "publicKey": {
+    "algorithm": "venenatis",
+    "modulus": 40,
+    "params": 46,
+    "publicKey": "sodales"
+  },
+  "serialNumber": 92,
+  "serialNumberObject": {
+    "serialNumber": 28
+  },
+  "sigAlgName": "at",
+  "sigAlgOID": "nunc",
+  "subjectAlternativeNames": [
+    {
+      "name": "Clifton",
+      "type": 17
+    }
+  ],
+  "subjectDN": {
+    "commonName": "sit",
+    "name": "Dana"
+  },
+  "subjectX500Principal": {
+    "name": "Agnes"
+  },
+  "type": "Lorem",
+  "version": 35
+}

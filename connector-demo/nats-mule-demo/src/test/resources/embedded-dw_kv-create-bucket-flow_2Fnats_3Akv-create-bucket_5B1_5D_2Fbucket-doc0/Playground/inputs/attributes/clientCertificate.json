@@ -1,0 +1,75 @@
+{
+  "basicConstraints": 76,
+  "criticalExtensionOIDs": [
+    "molestie",
+    "dui",
+    "Nam"
+  ],
+  "extendedKeyUsage": [
+    "lorem",
+    "eget"
+  ],
+  "extensions": [
+    {
+      "criticality": true,
+      "oid": "Nam"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Cedrick",
+      "type": 73
+    }
+  ],
+  "issuerDN": {
+    "commonName": "ipsum",
+    "name": "Adrienne"
+  },
+  "issuerUniqueID": [
+    false,
+    false
+  ],
+  "issuerX500Principal": {
+    "name": "Cole"
+  },
+  "keyUsage": [
+    true,
+    false,
+    true
+  ],
+  "name": "Alisa",
+  "nonCriticalExtensionOIDs": [
+    "ut",
+    "Nunc",
+    "sodales"
+  ],
+  "notAfter": "2024-04-29",
+  "notBefore": "2025-12-07",
+  "publicKey": {
+    "algorithm": "sodales",
+    "modulus": 42,
+    "params": 48,
+    "publicKey": "dui"
+  },
+  "serialNumber": 50,
+  "serialNumberObject": {
+    "serialNumber": 58
+  },
+  "sigAlgName": "vitae",
+  "sigAlgOID": "sed",
+  "subjectAlternativeNames": [
+    {
+      "name": "Clinton",
+      "type": 84
+    }
+  ],
+  "subjectDN": {
+    "commonName": "viverra",
+    "name": "Alethea"
+  },
+  "subjectX500Principal": {
+    "name": "Amparo"
+  },
+  "type": "Nunc",
+  "version": 33
+}

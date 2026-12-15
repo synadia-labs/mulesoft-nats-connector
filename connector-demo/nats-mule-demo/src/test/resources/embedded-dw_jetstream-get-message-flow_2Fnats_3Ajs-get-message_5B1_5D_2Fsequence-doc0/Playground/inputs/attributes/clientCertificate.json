@@ -1,0 +1,76 @@
+{
+  "basicConstraints": 5,
+  "criticalExtensionOIDs": [
+    "Nunc",
+    "molestie",
+    "Fusce"
+  ],
+  "extendedKeyUsage": [
+    "nunc",
+    "ipsum",
+    "Nam"
+  ],
+  "extensions": [
+    {
+      "criticality": false,
+      "oid": "Nam"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Cedrick",
+      "type": 88
+    }
+  ],
+  "issuerDN": {
+    "commonName": "Lorem",
+    "name": "Adrianne"
+  },
+  "issuerUniqueID": [
+    false,
+    false,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Amee"
+  },
+  "keyUsage": [
+    false,
+    false
+  ],
+  "name": "Chuck",
+  "nonCriticalExtensionOIDs": [
+    "molestie",
+    "Fusce",
+    "pulvinar"
+  ],
+  "notAfter": "2023-03-05",
+  "notBefore": "2022-03-16",
+  "publicKey": {
+    "algorithm": "molestie",
+    "modulus": 85,
+    "params": 74,
+    "publicKey": "viverra"
+  },
+  "serialNumber": 77,
+  "serialNumberObject": {
+    "serialNumber": 25
+  },
+  "sigAlgName": "dolor",
+  "sigAlgOID": "tincidunt",
+  "subjectAlternativeNames": [
+    {
+      "name": "Alpha",
+      "type": 6
+    }
+  ],
+  "subjectDN": {
+    "commonName": "at",
+    "name": "Clement"
+  },
+  "subjectX500Principal": {
+    "name": "Alise"
+  },
+  "type": "adipiscing",
+  "version": 38
+}

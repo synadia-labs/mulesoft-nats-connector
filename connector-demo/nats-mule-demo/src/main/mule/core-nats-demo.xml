@@ -1,0 +1,37 @@
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:nats="http://www.mulesoft.org/schema/mule/nats" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="         http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd         http://www.mulesoft.org/schema/mule/nats http://www.mulesoft.org/schema/mule/nats/current/mule-nats.xsd         http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd  http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+    <nats:config name="NATS_CONFIG">
+        <nats:connection connectionName="mule_connection" url="nats://localhost:4999"></nats:connection>
+    </nats:config>
+    <!-- Publish: POST http://localhost:8081/nats/publish?subject=demo.hello -->
+    <flow name="core_nats_pub">
+        <http:listener config-ref="HTTP_Listener_Config" doc:name="HTTP_LISTENER" path="/nats/publish" allowedMethods="GET,POST">
+            <reconnect/>
+        </http:listener>
+        <logger doc:id="tbeesl" doc:name="Logger" message="#[%dw 2.0
+output text/plain
+---
+&quot;HTTP message on subject &quot; ++ (attributes.queryParams.subject default '') ++ &quot;, with payload: &quot; ++ write(payload, &quot;application/json&quot;)]"></logger>
+        <nats:publish config-ref="NATS_CONFIG" doc:name="NATS Publish" subject="#[attributes.queryParams.subject default 'outbound.test']">
+            <nats:payload>#[payload]</nats:payload>
+        </nats:publish>
+        <set-payload doc:name="Response" value="{&quot;status&quot;: &quot;published&quot;}"></set-payload>
+    </flow>
+    <!-- Request/Reply: POST http://localhost:8081/nats/request?subject=demo.echo -->
+    <flow name="core_nats_req">
+        <http:listener config-ref="HTTP_Listener_Config" doc:name="HTTP POST" path="/nats/request"></http:listener>
+        <nats:request config-ref="NATS_CONFIG" doc:name="NATS Request" subject="#[attributes.queryParams.subject default 'demo.echo']" timeoutMs="5000">
+            <nats:payload>#[payload]</nats:payload>
+        </nats:request>
+        <logger doc:name="Log Reply" level="INFO" message="#['[NATS REQ] Reply to request: ' ++ (payload as String)]"></logger>
+    </flow>
+    <flow name="core_nats_sub">
+        <nats:subscribe-listener config-ref="NATS_CONFIG" doc:id="mfxyim" doc:name="Subscribe" subject="pub.test"></nats:subscribe-listener>
+        <logger doc:id="dijyyh" doc:name="Logger" message="#[&quot;NATS received: &quot; ++ (payload as String)]"></logger>
+    </flow>
+    <flow name="core_nats_reply">
+        <nats:subscribe-listener config-ref="NATS_CONFIG" doc:id="jckead" doc:name="Subscribe" subject="req.reply.test"></nats:subscribe-listener>
+        <logger doc:name="Log Request" message="#[&quot;[NATS REPLY] Got request: &quot; ++ (payload as String)]"></logger>
+        <set-payload doc:id="paotcp" doc:name="Set payload" encoding="UTF-8" mimeType="text/plain" value="&quot;req-reply response 123456779&quot;"></set-payload>
+        <nats:send-reply config-ref="NATS_CONFIG" doc:id="outdln" doc:name="Send Reply" replyTo="#[attributes.replyTo]"></nats:send-reply>
+    </flow>
+</mule>

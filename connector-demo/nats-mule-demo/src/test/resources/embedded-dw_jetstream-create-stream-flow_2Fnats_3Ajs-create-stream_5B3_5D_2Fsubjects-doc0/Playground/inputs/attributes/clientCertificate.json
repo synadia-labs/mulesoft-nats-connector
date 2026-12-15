@@ -1,0 +1,73 @@
+{
+  "basicConstraints": 33,
+  "criticalExtensionOIDs": [
+    "ipsum",
+    "adipiscing",
+    "amet"
+  ],
+  "extendedKeyUsage": [
+    "molestie",
+    "Nam"
+  ],
+  "extensions": [
+    {
+      "criticality": false,
+      "oid": "In"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Carmen",
+      "type": 98
+    }
+  ],
+  "issuerDN": {
+    "commonName": "nunc",
+    "name": "Alethia"
+  },
+  "issuerUniqueID": [
+    false,
+    false
+  ],
+  "issuerX500Principal": {
+    "name": "Claude"
+  },
+  "keyUsage": [
+    false,
+    true
+  ],
+  "name": "Chi",
+  "nonCriticalExtensionOIDs": [
+    "justo",
+    "elit"
+  ],
+  "notAfter": "2022-09-22",
+  "notBefore": "2026-05-31",
+  "publicKey": {
+    "algorithm": "tincidunt",
+    "modulus": 81,
+    "params": 53,
+    "publicKey": "dui"
+  },
+  "serialNumber": 31,
+  "serialNumberObject": {
+    "serialNumber": 1
+  },
+  "sigAlgName": "adipiscing",
+  "sigAlgOID": "dictum",
+  "subjectAlternativeNames": [
+    {
+      "name": "Clifton",
+      "type": 79
+    }
+  ],
+  "subjectDN": {
+    "commonName": "nunc",
+    "name": "Clark"
+  },
+  "subjectX500Principal": {
+    "name": "Colby"
+  },
+  "type": "dolor",
+  "version": 82
+}

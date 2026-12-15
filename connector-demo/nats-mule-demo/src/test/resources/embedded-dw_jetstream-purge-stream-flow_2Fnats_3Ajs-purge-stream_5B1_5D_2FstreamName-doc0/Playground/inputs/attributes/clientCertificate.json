@@ -1,0 +1,75 @@
+{
+  "basicConstraints": 78,
+  "criticalExtensionOIDs": [
+    "Fusce",
+    "a",
+    "adipiscing"
+  ],
+  "extendedKeyUsage": [
+    "dolor",
+    "adipiscing",
+    "tempor"
+  ],
+  "extensions": [
+    {
+      "criticality": true,
+      "oid": "nisi"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Chuck",
+      "type": 13
+    }
+  ],
+  "issuerDN": {
+    "commonName": "dolor",
+    "name": "Andi"
+  },
+  "issuerUniqueID": [
+    false,
+    false
+  ],
+  "issuerX500Principal": {
+    "name": "Brooks"
+  },
+  "keyUsage": [
+    true,
+    false,
+    false
+  ],
+  "name": "Alene",
+  "nonCriticalExtensionOIDs": [
+    "erat",
+    "erat"
+  ],
+  "notAfter": "2023-08-03",
+  "notBefore": "2025-02-19",
+  "publicKey": {
+    "algorithm": "nibh",
+    "modulus": 39,
+    "params": 28,
+    "publicKey": "risus"
+  },
+  "serialNumber": 21,
+  "serialNumberObject": {
+    "serialNumber": 63
+  },
+  "sigAlgName": "Aliquam",
+  "sigAlgOID": "eget",
+  "subjectAlternativeNames": [
+    {
+      "name": "Alonso",
+      "type": 67
+    }
+  ],
+  "subjectDN": {
+    "commonName": "consectetur",
+    "name": "Daniel"
+  },
+  "subjectX500Principal": {
+    "name": "Alisha"
+  },
+  "type": "nunc",
+  "version": 54
+}

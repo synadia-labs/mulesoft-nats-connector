@@ -1,0 +1,72 @@
+{
+  "basicConstraints": 39,
+  "criticalExtensionOIDs": [
+    "Aliquam",
+    "nunc"
+  ],
+  "extendedKeyUsage": [
+    "sodales",
+    "nunc"
+  ],
+  "extensions": [
+    {
+      "criticality": false,
+      "oid": "ac"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Courtney",
+      "type": 58
+    }
+  ],
+  "issuerDN": {
+    "commonName": "eros",
+    "name": "Allegra"
+  },
+  "issuerUniqueID": [
+    false,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Aimee"
+  },
+  "keyUsage": [
+    false,
+    true
+  ],
+  "name": "Alyssa",
+  "nonCriticalExtensionOIDs": [
+    "Aliquam",
+    "adipiscing"
+  ],
+  "notAfter": "2025-03-08",
+  "notBefore": "2023-02-22",
+  "publicKey": {
+    "algorithm": "sodales",
+    "modulus": 14,
+    "params": 52,
+    "publicKey": "erat"
+  },
+  "serialNumber": 44,
+  "serialNumberObject": {
+    "serialNumber": 67
+  },
+  "sigAlgName": "erat",
+  "sigAlgOID": "mi",
+  "subjectAlternativeNames": [
+    {
+      "name": "Alia",
+      "type": 31
+    }
+  ],
+  "subjectDN": {
+    "commonName": "dictum",
+    "name": "Amie"
+  },
+  "subjectX500Principal": {
+    "name": "Aileen"
+  },
+  "type": "tempor",
+  "version": 79
+}

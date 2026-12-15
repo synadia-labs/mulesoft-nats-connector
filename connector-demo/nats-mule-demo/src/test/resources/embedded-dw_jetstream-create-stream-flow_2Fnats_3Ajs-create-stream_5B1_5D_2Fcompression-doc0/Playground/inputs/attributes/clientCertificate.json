@@ -1,0 +1,76 @@
+{
+  "basicConstraints": 44,
+  "criticalExtensionOIDs": [
+    "semper",
+    "justo",
+    "tincidunt"
+  ],
+  "extendedKeyUsage": [
+    "tincidunt",
+    "ipsum",
+    "sed"
+  ],
+  "extensions": [
+    {
+      "criticality": true,
+      "oid": "lorem"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Bud",
+      "type": 97
+    }
+  ],
+  "issuerDN": {
+    "commonName": "vitae",
+    "name": "Claud"
+  },
+  "issuerUniqueID": [
+    true,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Dale"
+  },
+  "keyUsage": [
+    true,
+    true,
+    true
+  ],
+  "name": "Ahmed",
+  "nonCriticalExtensionOIDs": [
+    "a",
+    "sed",
+    "Nunc"
+  ],
+  "notAfter": "2023-06-09",
+  "notBefore": "2022-10-14",
+  "publicKey": {
+    "algorithm": "justo",
+    "modulus": 53,
+    "params": 39,
+    "publicKey": "molestie"
+  },
+  "serialNumber": 1,
+  "serialNumberObject": {
+    "serialNumber": 69
+  },
+  "sigAlgName": "vitae",
+  "sigAlgOID": "vitae",
+  "subjectAlternativeNames": [
+    {
+      "name": "Alecia",
+      "type": 74
+    }
+  ],
+  "subjectDN": {
+    "commonName": "Nunc",
+    "name": "Agnus"
+  },
+  "subjectX500Principal": {
+    "name": "Alyse"
+  },
+  "type": "venenatis",
+  "version": 61
+}

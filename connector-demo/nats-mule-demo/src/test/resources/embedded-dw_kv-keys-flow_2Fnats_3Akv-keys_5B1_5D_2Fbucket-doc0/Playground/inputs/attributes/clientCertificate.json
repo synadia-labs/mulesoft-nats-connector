@@ -1,0 +1,72 @@
+{
+  "basicConstraints": 7,
+  "criticalExtensionOIDs": [
+    "nisi",
+    "ipsum"
+  ],
+  "extendedKeyUsage": [
+    "consectetur",
+    "dolor"
+  ],
+  "extensions": [
+    {
+      "criticality": false,
+      "oid": "at"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Allegra",
+      "type": 85
+    }
+  ],
+  "issuerDN": {
+    "commonName": "pretium",
+    "name": "Allene"
+  },
+  "issuerUniqueID": [
+    false,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Adolph"
+  },
+  "keyUsage": [
+    true,
+    false
+  ],
+  "name": "Dan",
+  "nonCriticalExtensionOIDs": [
+    "felis",
+    "faucibus"
+  ],
+  "notAfter": "2026-04-08",
+  "notBefore": "2022-01-20",
+  "publicKey": {
+    "algorithm": "nibh",
+    "modulus": 69,
+    "params": 68,
+    "publicKey": "consectetur"
+  },
+  "serialNumber": 98,
+  "serialNumberObject": {
+    "serialNumber": 37
+  },
+  "sigAlgName": "nibh",
+  "sigAlgOID": "dolor",
+  "subjectAlternativeNames": [
+    {
+      "name": "Allene",
+      "type": 54
+    }
+  ],
+  "subjectDN": {
+    "commonName": "faucibus",
+    "name": "Abbey"
+  },
+  "subjectX500Principal": {
+    "name": "Aliza"
+  },
+  "type": "viverra",
+  "version": 36
+}

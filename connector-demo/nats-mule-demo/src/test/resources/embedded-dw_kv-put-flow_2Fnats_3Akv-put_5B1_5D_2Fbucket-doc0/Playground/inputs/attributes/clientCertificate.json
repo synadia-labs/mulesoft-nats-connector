@@ -1,0 +1,76 @@
+{
+  "basicConstraints": 94,
+  "criticalExtensionOIDs": [
+    "pulvinar",
+    "lectus",
+    "Fusce"
+  ],
+  "extendedKeyUsage": [
+    "dui",
+    "pretium",
+    "ac"
+  ],
+  "extensions": [
+    {
+      "criticality": false,
+      "oid": "Pellentesque"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Amalia",
+      "type": 99
+    }
+  ],
+  "issuerDN": {
+    "commonName": "libero",
+    "name": "Adina"
+  },
+  "issuerUniqueID": [
+    true,
+    true,
+    false
+  ],
+  "issuerX500Principal": {
+    "name": "Cary"
+  },
+  "keyUsage": [
+    true,
+    true
+  ],
+  "name": "Cordell",
+  "nonCriticalExtensionOIDs": [
+    "Nam",
+    "amet",
+    "dolor"
+  ],
+  "notAfter": "2022-11-19",
+  "notBefore": "2026-06-15",
+  "publicKey": {
+    "algorithm": "nunc",
+    "modulus": 49,
+    "params": 1,
+    "publicKey": "sit"
+  },
+  "serialNumber": 69,
+  "serialNumberObject": {
+    "serialNumber": 26
+  },
+  "sigAlgName": "consectetur",
+  "sigAlgOID": "arcu",
+  "subjectAlternativeNames": [
+    {
+      "name": "Craig",
+      "type": 95
+    }
+  ],
+  "subjectDN": {
+    "commonName": "tempor",
+    "name": "Alena"
+  },
+  "subjectX500Principal": {
+    "name": "Clyde"
+  },
+  "type": "lorem",
+  "version": 56
+}

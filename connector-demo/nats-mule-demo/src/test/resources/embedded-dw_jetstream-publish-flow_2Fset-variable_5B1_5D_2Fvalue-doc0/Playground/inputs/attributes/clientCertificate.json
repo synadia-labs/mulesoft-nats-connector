@@ -1,0 +1,72 @@
+{
+  "basicConstraints": 78,
+  "criticalExtensionOIDs": [
+    "dictum",
+    "faucibus"
+  ],
+  "extendedKeyUsage": [
+    "sit",
+    "erat"
+  ],
+  "extensions": [
+    {
+      "criticality": true,
+      "oid": "dui"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Aleta",
+      "type": 98
+    }
+  ],
+  "issuerDN": {
+    "commonName": "ac",
+    "name": "Adam"
+  },
+  "issuerUniqueID": [
+    false,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Alec"
+  },
+  "keyUsage": [
+    false,
+    true
+  ],
+  "name": "Alonso",
+  "nonCriticalExtensionOIDs": [
+    "elit",
+    "nunc"
+  ],
+  "notAfter": "2025-03-08",
+  "notBefore": "2024-04-03",
+  "publicKey": {
+    "algorithm": "dolor",
+    "modulus": 79,
+    "params": 3,
+    "publicKey": "faucibus"
+  },
+  "serialNumber": 4,
+  "serialNumberObject": {
+    "serialNumber": 83
+  },
+  "sigAlgName": "risus",
+  "sigAlgOID": "viverra",
+  "subjectAlternativeNames": [
+    {
+      "name": "Chi",
+      "type": 88
+    }
+  ],
+  "subjectDN": {
+    "commonName": "adipiscing",
+    "name": "Collin"
+  },
+  "subjectX500Principal": {
+    "name": "Carmine"
+  },
+  "type": "venenatis",
+  "version": 57
+}

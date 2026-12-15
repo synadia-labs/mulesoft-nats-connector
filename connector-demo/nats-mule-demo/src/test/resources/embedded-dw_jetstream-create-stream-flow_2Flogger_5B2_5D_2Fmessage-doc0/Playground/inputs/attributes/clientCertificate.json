@@ -1,0 +1,75 @@
+{
+  "basicConstraints": 36,
+  "criticalExtensionOIDs": [
+    "ipsum",
+    "viverra",
+    "nunc"
+  ],
+  "extendedKeyUsage": [
+    "consectetur",
+    "dictum",
+    "molestie"
+  ],
+  "extensions": [
+    {
+      "criticality": false,
+      "oid": "Fusce"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Alena",
+      "type": 77
+    }
+  ],
+  "issuerDN": {
+    "commonName": "elit",
+    "name": "Aleisha"
+  },
+  "issuerUniqueID": [
+    false,
+    false
+  ],
+  "issuerX500Principal": {
+    "name": "Ami"
+  },
+  "keyUsage": [
+    true,
+    true,
+    false
+  ],
+  "name": "Alysa",
+  "nonCriticalExtensionOIDs": [
+    "dolor",
+    "ut"
+  ],
+  "notAfter": "2023-08-11",
+  "notBefore": "2023-09-22",
+  "publicKey": {
+    "algorithm": "nunc",
+    "modulus": 82,
+    "params": 89,
+    "publicKey": "sodales"
+  },
+  "serialNumber": 76,
+  "serialNumberObject": {
+    "serialNumber": 50
+  },
+  "sigAlgName": "convallis",
+  "sigAlgOID": "Aliquam",
+  "subjectAlternativeNames": [
+    {
+      "name": "Alica",
+      "type": 53
+    }
+  ],
+  "subjectDN": {
+    "commonName": "dolor",
+    "name": "Carl"
+  },
+  "subjectX500Principal": {
+    "name": "Charley"
+  },
+  "type": "felis",
+  "version": 32
+}

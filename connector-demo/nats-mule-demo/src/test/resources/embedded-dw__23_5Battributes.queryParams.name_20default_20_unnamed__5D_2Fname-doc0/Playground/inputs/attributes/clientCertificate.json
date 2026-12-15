@@ -1,0 +1,73 @@
+{
+  "basicConstraints": 58,
+  "criticalExtensionOIDs": [
+    "amet",
+    "venenatis"
+  ],
+  "extendedKeyUsage": [
+    "pretium",
+    "adipiscing"
+  ],
+  "extensions": [
+    {
+      "criticality": true,
+      "oid": "dui"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Alina",
+      "type": 66
+    }
+  ],
+  "issuerDN": {
+    "commonName": "molestie",
+    "name": "Alida"
+  },
+  "issuerUniqueID": [
+    false,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Allyn"
+  },
+  "keyUsage": [
+    false,
+    false,
+    true
+  ],
+  "name": "Clifton",
+  "nonCriticalExtensionOIDs": [
+    "ut",
+    "Nam"
+  ],
+  "notAfter": "2026-07-11",
+  "notBefore": "2026-03-07",
+  "publicKey": {
+    "algorithm": "semper",
+    "modulus": 10,
+    "params": 64,
+    "publicKey": "arcu"
+  },
+  "serialNumber": 73,
+  "serialNumberObject": {
+    "serialNumber": 36
+  },
+  "sigAlgName": "eros",
+  "sigAlgOID": "consectetur",
+  "subjectAlternativeNames": [
+    {
+      "name": "Cordell",
+      "type": 46
+    }
+  ],
+  "subjectDN": {
+    "commonName": "sodales",
+    "name": "Aleta"
+  },
+  "subjectX500Principal": {
+    "name": "Addie"
+  },
+  "type": "pulvinar",
+  "version": 44
+}

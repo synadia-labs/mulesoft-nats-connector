@@ -1,0 +1,73 @@
+{
+  "basicConstraints": 24,
+  "criticalExtensionOIDs": [
+    "sit",
+    "Nunc"
+  ],
+  "extendedKeyUsage": [
+    "erat",
+    "arcu"
+  ],
+  "extensions": [
+    {
+      "criticality": true,
+      "oid": "ipsum"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Amal",
+      "type": 13
+    }
+  ],
+  "issuerDN": {
+    "commonName": "ac",
+    "name": "Ailene"
+  },
+  "issuerUniqueID": [
+    true,
+    true,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Corey"
+  },
+  "keyUsage": [
+    false,
+    true
+  ],
+  "name": "Charles",
+  "nonCriticalExtensionOIDs": [
+    "eget",
+    "ac"
+  ],
+  "notAfter": "2026-08-19",
+  "notBefore": "2022-07-23",
+  "publicKey": {
+    "algorithm": "lectus",
+    "modulus": 42,
+    "params": 63,
+    "publicKey": "Nunc"
+  },
+  "serialNumber": 20,
+  "serialNumberObject": {
+    "serialNumber": 31
+  },
+  "sigAlgName": "erat",
+  "sigAlgOID": "amet",
+  "subjectAlternativeNames": [
+    {
+      "name": "Almeta",
+      "type": 61
+    }
+  ],
+  "subjectDN": {
+    "commonName": "Aliquam",
+    "name": "Abbey"
+  },
+  "subjectX500Principal": {
+    "name": "Alycia"
+  },
+  "type": "erat",
+  "version": 2
+}
