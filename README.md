@@ -16,13 +16,6 @@ The NATS connector can be used in any MuleSoft project and leverages all the cor
 
 
 
-There are three aspects to this:
-+ The **Producer**: In the Producer client code we need to:
-  +  insert certain headers, that the NATS server can recognize and generate trace events
-  +  include OTEL logic that will emit a client trace event
-+ The **Consumer**: In the Consumer Client code, we need to extract the headers from the message, and generate a trace event.
-+ The **OTEL Exporter**: The Exporter subscribes to trace events (both client and server), converts the NATS wire format into OTEL wire format, and sends the ensuing OTEL message to Jaeger for visualization.
-
 The **docs/synadia-otel-tracing.docx** document contains details on the architecture and on how to execute the demo. 
 
 ![image](docs/OTEL_NATS_1.png)
