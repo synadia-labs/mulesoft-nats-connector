@@ -1,76 +1,75 @@
 {
-  "basicConstraints": 31,
+  "basicConstraints": 85,
   "criticalExtensionOIDs": [
-    "ipsum",
-    "at"
+    "ut",
+    "dolor",
+    "a"
   ],
   "extendedKeyUsage": [
-    "a",
     "justo",
-    "lectus"
+    "at"
   ],
   "extensions": [
     {
       "criticality": true,
-      "oid": "dictum"
+      "oid": "mi"
     }
   ],
   "issuerAlternativeNames": [
     {
-      "name": "Amparo",
-      "type": 88
+      "name": "Corey",
+      "type": 12
     }
   ],
   "issuerDN": {
-    "commonName": "a",
-    "name": "Cesar"
+    "commonName": "eget",
+    "name": "Clifton"
   },
   "issuerUniqueID": [
     false,
     false,
-    false
+    true
   ],
   "issuerX500Principal": {
-    "name": "Burl"
+    "name": "Aleta"
   },
   "keyUsage": [
     true,
     true,
-    true
+    false
   ],
-  "name": "Aline",
+  "name": "Clement",
   "nonCriticalExtensionOIDs": [
-    "justo",
-    "eget",
-    "elit"
+    "pulvinar",
+    "consectetur"
   ],
-  "notAfter": "2025-06-01",
-  "notBefore": "2025-10-21",
+  "notAfter": "2024-09-23",
+  "notBefore": "2026-12-12",
   "publicKey": {
-    "algorithm": "sed",
-    "modulus": 56,
-    "params": 94,
-    "publicKey": "elit"
+    "algorithm": "faucibus",
+    "modulus": 69,
+    "params": 41,
+    "publicKey": "risus"
   },
-  "serialNumber": 24,
+  "serialNumber": 70,
   "serialNumberObject": {
-    "serialNumber": 11
+    "serialNumber": 45
   },
-  "sigAlgName": "erat",
-  "sigAlgOID": "convallis",
+  "sigAlgName": "dolor",
+  "sigAlgOID": "justo",
   "subjectAlternativeNames": [
     {
-      "name": "Aleshia",
-      "type": 10
+      "name": "Alexa",
+      "type": 12
     }
   ],
   "subjectDN": {
-    "commonName": "eget",
-    "name": "Albert"
+    "commonName": "nisi",
+    "name": "Carter"
   },
   "subjectX500Principal": {
-    "name": "Andera"
+    "name": "Amberly"
   },
-  "type": "nunc",
-  "version": 29
+  "type": "nisi",
+  "version": 74
 }
