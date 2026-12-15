@@ -21,20 +21,22 @@ The NATS connector can be used in any MuleSoft project and leverages all the cor
 |---|---|---|
 | Java | jdk 23 + | https://openjdk.org/install/ |
 | maven|3.9.9+|https://maven.apache.org/download.cgi|
-| nats-server| 2.12+| https://nats.io/download/|
-| nats-cli| 0.32 | https://github.com/nats-io/natscli| 
-| docker |v29.7.2 |https://docs.docker.com/get-started/get-docker/| 
+| nats-server| 2.12+| https://nats.io/download/ |
+| nats-cli| 0.32 | https://github.com/nats-io/natscli | 
+| docker |v29.7.2 |https://docs.docker.com/get-started/get-docker/ | 
 | docker-compose | v5.5.0 | https://docs.docker.com/compose/install/ |
-| Postman| latest version | https://www.postman.com/downloads/
+| Postman | latest version | https://www.postman.com/downloads/ |
+| VS Code| latest version | https://code.visualstudio.com/download |
+| Mule Conector SDK | 4.0 | https://docs.mulesoft.com/connector-builder/ |
 
 
 ## Guidelines
 
 The docs folder has 3 relevant documents:
 
-1) architecture (NATS-MuleSoft-Connector-Architecture.md) - describes the general structure of the connector architecture
-2) connector features (NATS-MuleSoft-Connector-Function-Reference.md) - 
-3) connector installation guide (NATS-MuleSoft-Connector-Installation-Guide.md)
+1) architecture (NATS-MuleSoft-Connector-Architecture.md) - describes the general structure of the connector architecture, and the mappings between the Mule connector functions and the Java NATS APIs.
+2) connector features (NATS-MuleSoft-Connector-Function-Reference.md) - describes the mapping between the Mule Connector Functions and the NATS CLI commands
+3) Connector installation guide (NATS-MuleSoft-Connector-Installation-Guide.md)
 
 
 ## Demos
