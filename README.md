@@ -1,12 +1,18 @@
 # MuleSoft NATS Connector for MS Visual Studio Code Builder
 
-MuleSoft's integration capabilities are extensive. NATS is one of top event platforms.
+MuleSoft's integration capabilities are extensive. NATS is one of top event platforms. Combining the two gives one the ability to address an extremely large number of use cases. 
 
 This project aims to address two types of scenarios:
 
 + MuleSoft customers seeking a heterogeneous eventing platform that supports both messaging and streaming
 + NATS customers that are looking at MuleSoft as their integration platform of choice. 
 
+The NATS connector can be used in any MuleSoft project and leverages all the core capabilities of NATS:
+
++ Messaging:  pub-sub, p2p, req-reply
++ Streaming: akin to Kafka
++ Caching: akin to Redis -  via the KV store
++ Large Object storage - akin to AWSS3 
 
 
 
