@@ -30,11 +30,11 @@ The NATS connector can be used in any MuleSoft project and leverages all the cor
 
 ## Guidelines
 
-The docs folder has3 relevant documents:
+The docs folder has 3 relevant documents:
 
-1) architecture - 
-2) connector features
-3) connector installation guide
+1) architecture (NATS-MuleSoft-Connector-Architecture.md) - describes the general structure of the connector architecture
+2) connector features (NATS-MuleSoft-Connector-Function-Reference.md) - 
+3) connector installation guide (NATS-MuleSoft-Connector-Installation-Guide.md)
 
 
 ## Demos
@@ -45,7 +45,9 @@ The docs folder has3 relevant documents:
    
 2) Launch VS CodeBuilder and start the nats-mule-demo project
    
-3)  Use the POSTMAN collection to test all the use cases identified in the collection
+3) Use the POSTMAN collection to test all the use cases identified in the collection
 
-NOTE: You can also use the NATS CLI to interact with the demo. You can for instance publish a message via the connector and have a NATS CLI listener receiving the message. This ilustrates complete interoperablility. 
+NOTE 1: You can also use the NATS CLI to interact with the demo. You can for instance publish a message via the connector and have a NATS CLI listener receiving the message. This ilustrates complete interoperablility. 
+
+NOTE 2: Additionally 
 
