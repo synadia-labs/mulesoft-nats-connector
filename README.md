@@ -1,6 +1,14 @@
-# MuleSoft NATS Connector forVisualStudio Code Builder
+# MuleSoft NATS Connector for MS Visual Studio Code Builder
 
-The aim of this project is to illustrate how to make the native NATS tracing capabilities compatible with Open Telemetry.
+MuleSoft's integration capabilities are extensive. NATS is one of top event platforms.
+
+This project aims to address two types of scenarios:
+
++ MuleSoft customers seeking a heterogeneous eventing platform that supports both messaging and streaming
++ NATS customers that are looking at MuleSoft as their integration platform of choice. 
+
+
+
 
 There are three aspects to this:
 + The **Producer**: In the Producer client code we need to:
