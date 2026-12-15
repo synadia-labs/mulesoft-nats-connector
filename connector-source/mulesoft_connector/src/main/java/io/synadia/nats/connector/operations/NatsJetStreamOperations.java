@@ -362,13 +362,24 @@ public class NatsJetStreamOperations {
     @DisplayName("JetStream List Streams")
     @Alias("js-list-streams")
     public java.util.List<String> jetStreamListStreams(
-            @Connection NatsConnection connection) throws Exception {
+            @Connection NatsConnection connection,
+            @Optional(defaultValue = "false") @DisplayName("Include Internal")
+            @Summary("Include internal KV_ and OBJ_ streams (default: false)") boolean includeInternal) throws Exception {
 
         JetStreamManagement jsm = connection.jetStreamManagement();
         java.util.List<String> names = jsm.getStreamNames();
 
-        log.debug("JetStream list streams — {} streams", names.size());
-        return new java.util.ArrayList<>(names);
+        java.util.List<String> result;
+        if (includeInternal) {
+            result = new java.util.ArrayList<>(names);
+        } else {
+            result = names.stream()
+                    .filter(n -> !n.startsWith("KV_") && !n.startsWith("OBJ_"))
+                    .collect(java.util.stream.Collectors.toList());
+        }
+
+        log.debug("JetStream list streams — {} streams (includeInternal={})", result.size(), includeInternal);
+        return result;
     }
 
     /**

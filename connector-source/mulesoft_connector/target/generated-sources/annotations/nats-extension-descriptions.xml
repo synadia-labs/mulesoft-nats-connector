@@ -244,6 +244,9 @@
         <operation name="js-list-streams">
             <description><![CDATA[]]></description>
             <parameters>
+                <parameter name="includeInternal">
+                    <description><![CDATA[]]></description>
+                </parameter>
                 <parameter name="outputMimeType">
                     <description><![CDATA[The mime type of the payload that this operation outputs.]]></description>
                 </parameter>

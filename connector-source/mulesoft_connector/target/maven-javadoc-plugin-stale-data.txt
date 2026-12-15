@@ -20,11 +20,11 @@
 'UTF-8'
 -Xdoclint:none
 -doctitle
-'NATS Connector 1.17.0-SNAPSHOT API'
+'NATS Connector 1.18.0-SNAPSHOT API'
 -use
 -version
 -windowtitle
-'NATS Connector 1.17.0-SNAPSHOT API'
+'NATS Connector 1.18.0-SNAPSHOT API'
 io.synadia.nats.connector.connection
 io.synadia.nats.connector
 io.synadia.nats.connector.operations
@@ -278,20 +278,20 @@ io.synadia.nats.connector.api
 /Users/brunobaloi/.m2/repository/org/codehaus/plexus/plexus-component-annotations/1.5.5/plexus-component-annotations-1.5.5.jar = 1759853141583
 /Users/brunobaloi/.m2/repository/org/slf4j/jcl-over-slf4j/2.0.16/jcl-over-slf4j-2.0.16.jar = 1740503216197
 /Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/src/main/java = 1795846272640
-/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/generated-sources/annotations/nats-extension-descriptions.xml = 1797360334566
-/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/generated-sources/annotations = 1797360334886
-/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/tag-search-index.js = 1797360340620
-/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/overview-tree.html = 1797360340606
-/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/module-search-index.js = 1797360340619
-/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/index.html = 1797360340609
-/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/package-search-index.js = 1797360340619
-/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/serialized-form.html = 1797360340565
-/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/index-all.html = 1797360340627
-/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/allpackages-index.html = 1797360340619
-/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/member-search-index.js = 1797360340619
-/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/overview-summary.html = 1797360340629
-/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/help-doc.html = 1797360340630
-/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/element-list = 1797360340547
-/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/search.html = 1797360340628
-/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/allclasses-index.html = 1797360340617
-/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/type-search-index.js = 1797360340619
+/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/generated-sources/annotations/nats-extension-descriptions.xml = 1797366140536
+/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/generated-sources/annotations = 1797366140889
+/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/tag-search-index.js = 1797366147501
+/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/overview-tree.html = 1797366147489
+/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/module-search-index.js = 1797366147501
+/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/index.html = 1797366147490
+/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/package-search-index.js = 1797366147501
+/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/serialized-form.html = 1797366147446
+/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/index-all.html = 1797366147511
+/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/allpackages-index.html = 1797366147501
+/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/member-search-index.js = 1797366147501
+/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/overview-summary.html = 1797366147513
+/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/help-doc.html = 1797366147514
+/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/element-list = 1797366147424
+/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/search.html = 1797366147512
+/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/allclasses-index.html = 1797366147499
+/Users/brunobaloi/Synadia/Synadia_Projects/CodeRepository/Java/mulesoft_connector/target/apidocs/type-search-index.js = 1797366147501
