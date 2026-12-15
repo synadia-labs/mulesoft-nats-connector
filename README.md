@@ -49,7 +49,7 @@ The docs folder has 3 relevant documents:
    
 3) Use the POSTMAN collection to test all the use cases identified in the collection
 
-#    NOTE 1: You can also use the NATS CLI to interact with the demo. You can for instance publish a message via the connector and have a NATS CLI listener receiving the message. This ilustrates complete interoperablility. 
+###    NOTE 1: You can also use the NATS CLI to interact with the demo. You can for instance publish a message via the connector and have a NATS CLI listener receiving the message. This ilustrates complete interoperablility. 
 
-#    NOTE 2: Additionally the NATS connector is enabled using theNATS microservice API, thus any Mule project leveraging the NATS connector will be a discoverable microservice on NATS.
+###    NOTE 2: Additionally the NATS connector is enabled using theNATS microservice API, thus any Mule project leveraging the NATS connector will be a discoverable microservice on NATS.
 
