@@ -12,7 +12,7 @@ The NATS connector can be used in any MuleSoft project and leverages all the cor
 + Messaging:  pub-sub, p2p, req-reply
 + Streaming: akin to Kafka
 + Caching: akin to Redis -  via the KV store
-+ Large Object storage - akin to AWSS3 
++ Large Object storage - akin to AWS S3 - via the ObjectStore
 
 
 
