@@ -25,9 +25,14 @@ The NATS connector can be used in any MuleSoft project and leverages all the cor
 | nats-server| 2.12+| https://nats.io/download/|
 | docker |v29.7.2 |https://docs.docker.com/get-started/get-docker/| 
 | docker-compose | v5.5.0 | https://docs.docker.com/compose/install/ |
-| Jaeger | v2.2.0 | https://www.jaegertracing.io/download/ | 
 
-Note: you don't need to downloads NATS server or Jaeger as the <ins>docker-compose.yml</ins> file will pull them automatically from DockerHub
+## Guidelines
+
+The docs folder has3 relevant documents:
+
+1) architecture
+2) connector features
+3) connector installation guide
 
 
 ## Demos
@@ -36,4 +41,4 @@ Note: you don't need to downloads NATS server or Jaeger as the <ins>docker-compo
 |---|---|---|
 |  General tracing + OTEL export| use a Lef Node - Hub node configuration; publish on Leaf node, consume on Hub node - trace interaction | docs/synadia-otel-tracing.docx, Demo chapter |
 
-## Repo Layout
+
