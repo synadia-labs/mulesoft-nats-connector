@@ -55,3 +55,5 @@ You can also use the NATS CLI to interact with the demo. You can for instance pu
 ##    NOTE 2: 
 Additionally the NATS connector is enabled using theNATS microservice API, thus any Mule project leveraging the NATS connector will be a discoverable microservice on NATS.
 
+![image](docs/mule-connector-micro.png)
+
