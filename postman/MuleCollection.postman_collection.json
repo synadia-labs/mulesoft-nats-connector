@@ -580,7 +580,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\n    \"first_name\":\"bilbo\",\n    \"last_name\":\"baggins\",\n    \"address\": \"123 Gandalf lane\",\n    \"town\": \"The Shire\"\n}",
+          "raw": "{\n    \"first_name\":\"bilbo\",\n    \"last_name\":\"baggins\",\n    \"address\": \"123 Baggot lane\",\n    \"town\": \"The Shire\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -851,6 +851,33 @@
             {
               "key": "name",
               "value": "picture2"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "os-delete-bucket",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8999/nats/os/delete-bucket?bucket=image_store",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8999",
+          "path": [
+            "nats",
+            "os",
+            "delete-bucket"
+          ],
+          "query": [
+            {
+              "key": "bucket",
+              "value": "image_store"
             }
           ]
         }
