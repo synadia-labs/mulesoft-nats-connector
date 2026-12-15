@@ -61,7 +61,7 @@
         <dependency>
             <groupId>io.synadia</groupId>
             <artifactId>nats-connector</artifactId>
-            <version>1.16.0-SNAPSHOT</version>
+            <version>1.17.0-SNAPSHOT</version>
             <classifier>mule-plugin</classifier>
         </dependency>
         <dependency>
