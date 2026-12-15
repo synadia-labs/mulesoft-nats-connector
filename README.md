@@ -15,7 +15,6 @@ The NATS connector can be used in any MuleSoft project and leverages all the cor
 + Large Object storage - akin to AWS S3 - via the ObjectStore
 
 
-
 ## Prerequisites
 
 | Tool | Version | Install |
@@ -23,22 +22,30 @@ The NATS connector can be used in any MuleSoft project and leverages all the cor
 | Java | jdk 23 + | https://openjdk.org/install/ |
 | maven|3.9.9+|https://maven.apache.org/download.cgi|
 | nats-server| 2.12+| https://nats.io/download/|
+| nats-cli| 0.32 | https://github.com/nats-io/natscli| 
 | docker |v29.7.2 |https://docs.docker.com/get-started/get-docker/| 
 | docker-compose | v5.5.0 | https://docs.docker.com/compose/install/ |
+| Postman| latest version | https://www.postman.com/downloads/
+
 
 ## Guidelines
 
 The docs folder has3 relevant documents:
 
-1) architecture
+1) architecture - 
 2) connector features
 3) connector installation guide
 
 
 ## Demos
 
-| Demo | Topic | Docs |
-|---|---|---|
-|  General tracing + OTEL export| use a Lef Node - Hub node configuration; publish on Leaf node, consume on Hub node - trace interaction | docs/synadia-otel-tracing.docx, Demo chapter |
+1) Start the NATS server
 
+    nats-server -c conector-demo/nats-mule-demo/src/test/nats/mule_nats_server.conf
+   
+2) Launch VS CodeBuilder and start the nats-mule-demo project
+   
+3)  Use the POSTMAN collection to test all the use cases identified in the collection
+
+NOTE: You can also use the NATS CLI to interact with the demo. You can for instance publish a message via the connector and have a NATS CLI listener receiving the message. This ilustrates complete interoperablility. 
 
